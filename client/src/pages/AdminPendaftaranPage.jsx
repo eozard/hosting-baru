@@ -169,6 +169,7 @@ const AdminPendaftaranPage = () => {
             mobileOpen={mobileSidebarOpen}
             onCloseMobile={() => setMobileSidebarOpen(false)}
             theme="teal"
+            mobileLogoutAfterMenu
           />
 
           <main className="min-w-0 flex-1 space-y-4">

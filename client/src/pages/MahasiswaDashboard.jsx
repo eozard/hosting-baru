@@ -881,6 +881,7 @@ const MahasiswaDashboard = ({ portalMode = "absen" }) => {
             mobileOpen={mobileSidebarOpen}
             onCloseMobile={() => setMobileSidebarOpen(false)}
             theme={portalMode === "mentor" ? "blue" : "teal"}
+            mobileLogoutAfterMenu={portalMode !== "mentor"}
           />
 
           <main className="min-w-0 flex-1 space-y-4">

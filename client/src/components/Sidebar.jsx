@@ -14,6 +14,7 @@ const Sidebar = ({
   mobileOpen = false,
   onCloseMobile,
   theme = "blue",
+  mobileLogoutAfterMenu = false,
 }) => {
   const isPurple = theme === "sky";
   const isTeal = theme === "teal";
@@ -32,6 +33,20 @@ const Sidebar = ({
     : isPurple
       ? "text-sky-200/70"
       : "text-blue-200/70";
+  const logoutButton = (
+    <button
+      type="button"
+      onClick={onLogout}
+      className={`flex w-full items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-sm font-bold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-red-300 ${
+        isTeal
+          ? "border-red-400/60 bg-red-500/15 text-red-100 hover:bg-red-500/25 hover:text-white"
+          : "border-red-400/60 bg-red-600 text-white shadow-lg shadow-red-950/30 hover:bg-red-500 hover:text-white"
+      }`}
+    >
+      <LogOut className="h-4 w-4" />
+      Logout
+    </button>
+  );
   const sidebarContent = (
     <>
       <div className="border-b border-white/10 p-4">
@@ -125,21 +140,13 @@ const Sidebar = ({
             </button>
           );
         })}
+        {mobileLogoutAfterMenu && (
+          <div className="pt-3 xl:hidden">{logoutButton}</div>
+        )}
       </nav>
 
-      <div className="border-t border-white/10 p-3">
-        <button
-          type="button"
-          onClick={onLogout}
-          className={`flex w-full items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-sm font-bold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-red-300 ${
-            isTeal
-              ? "border-red-400/60 bg-red-500/15 text-red-100 hover:bg-red-500/25 hover:text-white"
-              : "border-red-400/60 bg-red-600 text-white shadow-lg shadow-red-950/30 hover:bg-red-500 hover:text-white"
-          }`}
-        >
-          <LogOut className="h-4 w-4" />
-          Logout
-        </button>
+      <div className={`border-t border-white/10 p-3 ${mobileLogoutAfterMenu ? "hidden xl:block" : ""}`}>
+        {logoutButton}
       </div>
     </>
   );
