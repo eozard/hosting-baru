@@ -22,6 +22,23 @@
     @apply focus:ring-teal-400;
   }
 
+  .portal-admin .btn-primary {
+    @apply bg-teal-400 hover:bg-teal-300 text-[#113e5b] font-semibold py-2 px-4 rounded-lg transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .portal-admin .btn-success {
+    @apply bg-emerald-400 hover:bg-emerald-300 text-[#0c324a] font-semibold py-2 px-4 rounded-lg transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .portal-admin .input-field {
+    @apply focus:ring-teal-400 focus:border-teal-300;
+  }
+
+  .portal-admin .toast-warning,
+  .portal-admin .toast-info {
+    @apply border-teal-200 bg-teal-50/80 text-teal-900;
+  }
+
   .btn-secondary {
     @apply bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-4 rounded-lg transition duration-200;
   }
@@ -64,6 +81,14 @@
 
   .badge-teal {
     @apply badge bg-teal-100 text-teal-800;
+  }
+
+  .badge-emerald {
+    @apply badge bg-emerald-100 text-emerald-800;
+  }
+
+  .badge-navy {
+    @apply badge bg-[#113e5b] text-white;
   }
 
   .badge-purple {

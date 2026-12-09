@@ -763,14 +763,14 @@ const AdminDashboard = () => {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen">
-        <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
+      <div className="portal-admin flex min-h-screen items-center justify-center bg-[#113e5b]">
+        <Loader2 className="h-8 w-8 animate-spin text-teal-300" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen text-slate-100">
+    <div className="portal-admin min-h-screen text-slate-100">
       <ToastStack toasts={toasts} onDismiss={dismissToast} />
       <ConfirmDialog
         open={!!confirmState}
@@ -787,11 +787,11 @@ const AdminDashboard = () => {
         }}
       />
       
-      <div className="fixed inset-0 bg-gradient-to-br from-blue-700 via-blue-800 to-indigo-900" />
+      <div className="fixed inset-0 bg-gradient-to-br from-[#113e5b] via-[#103a56] to-[#0c324a]" />
       <div className="fixed inset-0 overflow-hidden">
         <div className="absolute -top-40 -right-40 h-96 w-96 rounded-full bg-white/10 blur-3xl" />
-        <div className="absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-cyan-400/20 blur-3xl" />
-        <div className="absolute left-1/2 top-1/2 h-[800px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-500/10 blur-3xl" />
+        <div className="absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-teal-400/15 blur-3xl" />
+        <div className="absolute left-1/2 top-1/2 h-[800px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal-500/5 blur-3xl" />
       </div>
       <div
         className="fixed inset-0 opacity-20"
@@ -815,6 +815,7 @@ const AdminDashboard = () => {
             onToggle={() => setSidebarCollapsed((prev) => !prev)}
             mobileOpen={mobileSidebarOpen}
             onCloseMobile={() => setMobileSidebarOpen(false)}
+            theme="teal"
           />
 
           <main className="min-w-0 flex-1 space-y-4">
@@ -824,6 +825,7 @@ const AdminDashboard = () => {
                   <button
                     type="button"
                     onClick={() => setMobileSidebarOpen(true)}
+                    aria-label="Buka sidebar"
                     className="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-white transition hover:bg-white/15 xl:hidden"
                   >
                     <Menu className="h-5 w-5" />
@@ -857,7 +859,7 @@ const AdminDashboard = () => {
                   <p className="text-sm text-white/80">Total Mahasiswa</p>
                   <p className="text-3xl font-bold">{stats.totalMahasiswa}</p>
                 </div>
-                <Users className="w-12 h-12 text-blue-600" />
+                <Users className="w-12 h-12 text-teal-300" />
               </div>
             </div>
 
@@ -867,7 +869,7 @@ const AdminDashboard = () => {
                   <p className="text-sm text-white/80">Total Anak SMK</p>
                   <p className="text-3xl font-bold">{stats.totalAnakSmk}</p>
                 </div>
-                <Users className="w-12 h-12 text-green-600" />
+                <Users className="w-12 h-12 text-emerald-300" />
               </div>
             </div>
 
@@ -875,11 +877,11 @@ const AdminDashboard = () => {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm text-white/80">Hadir Hari Ini</p>
-                  <p className="text-3xl font-bold text-green-600">
+                  <p className="text-3xl font-bold text-emerald-300">
                     {stats.hadirToday}
                   </p>
                 </div>
-                <CheckCircle className="w-12 h-12 text-green-600" />
+                <CheckCircle className="w-12 h-12 text-emerald-300" />
               </div>
             </div>
 
@@ -887,11 +889,11 @@ const AdminDashboard = () => {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm text-white/80">Izin Hari Ini</p>
-                  <p className="text-3xl font-bold text-yellow-600">
+                  <p className="text-3xl font-bold text-teal-300">
                     {stats.izinToday}
                   </p>
                 </div>
-                <Calendar className="w-12 h-12 text-yellow-600" />
+                <Calendar className="w-12 h-12 text-teal-300" />
               </div>
             </div>
           </div>
@@ -992,7 +994,7 @@ const AdminDashboard = () => {
 
               {logbookLoading ? (
                 <div className="text-center py-8">
-                  <Loader2 className="w-6 h-6 animate-spin mx-auto text-blue-600" />
+                  <Loader2 className="w-6 h-6 animate-spin mx-auto text-teal-300" />
                 </div>
               ) : logbookList.length === 0 ? (
                 <p className="text-center text-white/60 py-6">
@@ -1005,8 +1007,8 @@ const AdminDashboard = () => {
                       key={item.id}
                       className={`p-4 border rounded-lg ${
                         item.status === "submitted"
-                          ? "border-green-400/40 bg-green-500/15"
-                          : "border-yellow-400/40 bg-yellow-500/15"
+                          ? "border-emerald-400/40 bg-emerald-400/15"
+                          : "border-teal-400/40 bg-teal-400/15"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-3 mb-2">
@@ -1033,8 +1035,8 @@ const AdminDashboard = () => {
                           <span
                             className={
                               item.status === "submitted"
-                                ? "badge-green mt-1 inline-block"
-                                : "badge-yellow mt-1 inline-block"
+                                ? "badge-emerald mt-1 inline-block"
+                                : "badge-teal mt-1 inline-block"
                             }
                           >
                             {item.status === "submitted"
@@ -1046,7 +1048,7 @@ const AdminDashboard = () => {
                           {item.status === "submitted" && (
                             <button
                               onClick={() => handleResetLogbook(item)}
-                              className="rounded border border-sky-400/40 px-2 py-1 text-xs text-sky-300 hover:text-sky-100"
+                              className="rounded border border-teal-400/40 px-2 py-1 text-xs text-teal-300 hover:text-teal-100"
                               title="Buka kembali untuk diedit"
                             >
                               Reset ke Draft
@@ -1089,7 +1091,7 @@ const AdminDashboard = () => {
             <div className="rounded-2xl border border-white/15 bg-white/10 p-4 shadow-sm backdrop-blur-md">
               <h2 className="text-xl font-bold mb-4">📱 Daftar Device</h2>
               <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-gray-200">
+                <table className="min-w-full divide-y divide-white/10">
                   <thead className="bg-white/5">
                     <tr>
                       <th className="px-6 py-3 text-left text-xs font-medium text-white/60 uppercase">
@@ -1109,7 +1111,7 @@ const AdminDashboard = () => {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-200">
+                  <tbody className="divide-y divide-white/10">
                     {devices.length > 0 ? (
                       devices.map((device, idx) => (
                         <tr key={idx} className="hover:bg-white/5">
@@ -1202,7 +1204,7 @@ const AdminDashboard = () => {
             <div className="rounded-2xl border border-white/15 bg-white/10 p-4 shadow-sm backdrop-blur-md">
               <h2 className="text-xl font-bold mb-4">Absensi Hari Ini</h2>
               <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-gray-200">
+                <table className="min-w-full divide-y divide-white/10">
                   <thead className="bg-white/5">
                     <tr>
                       <th className="px-6 py-3 text-left text-xs font-medium text-white/60 uppercase">
@@ -1228,7 +1230,7 @@ const AdminDashboard = () => {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-200">
+                  <tbody className="divide-y divide-white/10">
                     {filteredAttendance.length > 0 ? (
                       filteredAttendance.map((item, idx) => (
                         <tr key={idx} className="hover:bg-white/5">
@@ -1240,7 +1242,7 @@ const AdminDashboard = () => {
                           </td>
                           <td className="px-6 py-4 text-center text-sm">
                             {item.pagi ? (
-                              <span className="badge-green">
+                              <span className="badge-emerald">
                                 {item.pagi.jam_masuk}
                               </span>
                             ) : (
@@ -1249,7 +1251,7 @@ const AdminDashboard = () => {
                           </td>
                           <td className="px-6 py-4 text-center text-sm">
                             {item.sore ? (
-                              <span className="badge-green">
+                              <span className="badge-emerald">
                                 {item.sore.jam_masuk}
                               </span>
                             ) : (
@@ -1259,7 +1261,7 @@ const AdminDashboard = () => {
                           <td className="px-6 py-4">
                             {item.pagi?.status === "hadir" ||
                             item.sore?.status === "hadir" ? (
-                              <span className="badge-green">Hadir</span>
+                              <span className="badge-emerald">Hadir</span>
                             ) : (
                               <span className="badge-red">Alpa</span>
                             )}
@@ -1421,7 +1423,7 @@ const AdminDashboard = () => {
             <div className="rounded-2xl border border-white/15 bg-white/10 p-4 shadow-sm backdrop-blur-md">
               <h2 className="text-xl font-bold mb-4">👥 Daftar Semua User</h2>
               <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-gray-200">
+                <table className="min-w-full divide-y divide-white/10">
                   <thead className="bg-white/5">
                     <tr>
                       <th className="px-6 py-3 text-left text-xs font-medium text-white/60 uppercase">
@@ -1441,7 +1443,7 @@ const AdminDashboard = () => {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-200">
+                  <tbody className="divide-y divide-white/10">
                     {allUsers.length > 0 ? (
                       allUsers.map((user) => (
                         <tr
@@ -1455,12 +1457,12 @@ const AdminDashboard = () => {
                             <span
                               className={
                                 user.role === "admin"
-                                  ? "badge-purple"
+                                  ? "badge-navy"
                                   : user.role === "mentor"
-                                    ? "badge-yellow"
+                                    ? "badge-teal"
                                     : user.role === "mahasiswa"
-                                      ? "badge-blue"
-                                      : "badge-green"
+                                      ? "badge-teal"
+                                      : "badge-emerald"
                               }
                             >
                               {user.role === "admin"
@@ -1517,7 +1519,7 @@ const AdminDashboard = () => {
                   Riwayat Absensi {selectedStudent}
                 </h2>
                 <div className="overflow-x-auto">
-                  <table className="min-w-full divide-y divide-gray-200">
+                  <table className="min-w-full divide-y divide-white/10">
                     <thead className="bg-white/5">
                       <tr>
                         <th className="px-6 py-3 text-left text-xs font-medium text-white/60 uppercase">
@@ -1534,7 +1536,7 @@ const AdminDashboard = () => {
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-200">
+                    <tbody className="divide-y divide-white/10">
                       {studentAttendance.length > 0 ? (
                         studentAttendance.map((item, idx) => (
                           <tr key={idx}>
@@ -1553,9 +1555,9 @@ const AdminDashboard = () => {
                               <span
                                 className={
                                   item.status === "hadir"
-                                    ? "badge-green"
+                                    ? "badge-emerald"
                                     : item.status === "izin_approved"
-                                      ? "badge-yellow"
+                                      ? "badge-teal"
                                       : "badge-red"
                                 }
                               >
@@ -1725,7 +1727,7 @@ const AdminDashboard = () => {
               </div>
 
               <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-gray-200">
+                <table className="min-w-full divide-y divide-white/10">
                   <thead className="bg-white/5">
                     <tr>
                       <th className="px-6 py-3 text-left text-xs font-medium text-white/60 uppercase">
@@ -1757,7 +1759,7 @@ const AdminDashboard = () => {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-200">
+                  <tbody className="divide-y divide-white/10">
                     {reportData.length > 0 ? (
                       reportData.map((item, idx) => {
                         const normalizedApproval = (item.status_approval || "")
@@ -1800,14 +1802,14 @@ const AdminDashboard = () => {
                                 className={
                                   isIzin
                                     ? normalizedApproval === "approved"
-                                      ? "badge-green"
+                                      ? "badge-emerald"
                                       : normalizedApproval === "rejected"
                                         ? "badge-red"
                                         : normalizedApproval === "cancelled"
-                                          ? "badge-blue"
-                                          : "badge-yellow"
+                                          ? "badge-teal"
+                                          : "badge-teal"
                                     : item.status === "hadir"
-                                      ? "badge-green"
+                                      ? "badge-emerald"
                                       : "badge-red"
                                 }
                               >
@@ -1833,7 +1835,7 @@ const AdminDashboard = () => {
                                     </span>
                                     <button
                                       onClick={() => handleDeleteAttendance(item)}
-                                      className="text-red-500 hover:text-red-700 transition"
+                                      className="text-red-300 hover:text-red-100 transition"
                                       title="Hapus"
                                     >
                                       <Trash2 className="w-4 h-4" />
@@ -1845,7 +1847,7 @@ const AdminDashboard = () => {
                                       onClick={() =>
                                         handleUpdateIzin(item.id, "approved")
                                       }
-                                      className="text-green-600 hover:text-green-800 text-sm font-medium flex items-center"
+                                      className="text-emerald-300 hover:text-emerald-400 text-sm font-medium flex items-center"
                                       title="Setujui"
                                     >
                                       <CheckCircle className="w-4 h-4 mr-1" />
@@ -1863,7 +1865,7 @@ const AdminDashboard = () => {
                                     </button>
                                     <button
                                       onClick={() => handleDeleteAttendance(item)}
-                                      className="text-red-500 hover:text-red-700 ml-2"
+                                      className="text-red-300 hover:text-red-100 ml-2"
                                       title="Hapus"
                                     >
                                       <Trash2 className="w-4 h-4" />
@@ -1873,7 +1875,7 @@ const AdminDashboard = () => {
                               ) : (
                                 <button
                                   onClick={() => handleDeleteAttendance(item)}
-                                  className="text-red-500 hover:text-red-700 transition flex items-center gap-1 text-sm font-medium"
+                                  className="text-red-300 hover:text-red-100 transition flex items-center gap-1 text-sm font-medium"
                                   title="Hapus Absensi"
                                 >
                                   <Trash2 className="w-4 h-4" /> Hapus
@@ -1953,7 +1955,7 @@ const AdminDashboard = () => {
                       <th className="px-6 py-4 text-sm font-semibold text-white/80">Aksi</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-100">
+                  <tbody className="divide-y divide-white/10">
                     {holidays.length > 0 ? (
                       holidays.map((holiday) => (
                         <tr key={holiday.id} className="hover:bg-white/5">
@@ -1965,7 +1967,7 @@ const AdminDashboard = () => {
                               day: "numeric",
                             })}
                           </td>
-                          <td className="px-6 py-4 text-sm text-gray-800">{holiday.keterangan}</td>
+                          <td className="px-6 py-4 text-sm text-white/80">{holiday.keterangan}</td>
                           <td className="px-6 py-4">
                             <button
                               onClick={() => handleDeleteHoliday(holiday)}
