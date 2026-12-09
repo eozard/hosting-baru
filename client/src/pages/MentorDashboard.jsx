@@ -435,17 +435,17 @@ const MentorDashboard = () => {
 
 
   return (
-    <div className="min-h-screen overflow-hidden text-slate-100">
+    <div className="min-h-screen text-slate-100">
 
-      {/* Background gradient dark purple */}
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-purple-950 to-indigo-950" />
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -right-40 h-96 w-96 rounded-full bg-purple-600/20 blur-3xl animate-pulse" />
-        <div className="absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-fuchsia-600/20 blur-3xl animate-pulse delay-1000" />
-        <div className="absolute left-1/2 top-1/2 h-[800px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-800/15 blur-3xl" />
+      {/* Background gradient biru */}
+      <div className="fixed inset-0 bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950" />
+      <div className="fixed inset-0 overflow-hidden">
+        <div className="absolute -top-40 -right-40 h-96 w-96 rounded-full bg-sky-500/20 blur-3xl animate-pulse" />
+        <div className="absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-blue-500/20 blur-3xl animate-pulse delay-1000" />
+        <div className="absolute left-1/2 top-1/2 h-[800px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-400/15 blur-3xl" />
       </div>
       <div
-        className="absolute inset-0 opacity-20"
+        className="fixed inset-0 opacity-20"
         style={{
           backgroundImage:
             'url("data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")',
@@ -466,7 +466,7 @@ const MentorDashboard = () => {
             onToggle={() => setSidebarCollapsed((prev) => !prev)}
             mobileOpen={mobileSidebarOpen}
             onCloseMobile={() => setMobileSidebarOpen(false)}
-            theme="purple"
+            theme="blue"
           />
 
           <main className="min-w-0 flex-1 space-y-4">
@@ -496,14 +496,25 @@ const MentorDashboard = () => {
                     {menuItems.find((m) => m.id === activeTab)?.label || "Dashboard"}
                   </div>
                 </div>
-                <div className="px-5 py-2 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-full border border-white/10 text-sm font-medium flex items-center gap-2 shadow-inner">
-                  <span className="w-2 h-2 rounded-full bg-green-400"></span>
-                  {user?.nama || 'Mentor'} - Kelompok <span className="capitalize">{user?.kelompok || '-'}</span>
+                <div className="flex items-center gap-3">
+                  <div className="px-5 py-2 bg-gradient-to-r from-blue-500/20 to-sky-500/20 rounded-full border border-white/10 text-sm font-medium flex items-center gap-2 shadow-inner">
+                    <span className="w-2 h-2 rounded-full bg-green-400"></span>
+                    {user?.nama || 'Mentor'} - Kelompok <span className="capitalize">{user?.kelompok || '-'}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    aria-label="Logout"
+                    title="Logout"
+                    className="flex h-10 w-10 items-center justify-center rounded-2xl border border-red-400/50 bg-red-600 text-white shadow-lg shadow-red-950/30 transition hover:bg-red-500 xl:hidden"
+                  >
+                    <LogOut className="h-5 w-5" />
+                  </button>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-3xl border border-white/15 bg-white/10 p-4 shadow-2xl backdrop-blur-xl max-h-[calc(100vh-6rem)] overflow-y-auto custom-scrollbar">
+            <div className="rounded-3xl border border-white/15 bg-white/10 p-4 shadow-2xl backdrop-blur-xl">
               {/* --- TAB PESERTA --- */}
               {activeTab === "peserta" && (
                 <div className="space-y-6">
@@ -515,7 +526,7 @@ const MentorDashboard = () => {
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {students.map(student => (
                           <div key={student.id} className="p-4 bg-black/20 rounded-xl border border-white/5 flex items-center gap-4 hover:bg-black/30 transition-colors">
-                            <div className="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-full flex items-center justify-center font-bold text-lg">
+                            <div className="w-12 h-12 bg-gradient-to-br from-indigo-500 to-sky-500 rounded-full flex items-center justify-center font-bold text-lg">
                               {student.nama.charAt(0).toUpperCase()}
                             </div>
                             <div>
@@ -546,7 +557,7 @@ const MentorDashboard = () => {
                           type="text"
                           value={newIndicator.nama_indikator}
                           onChange={e => setNewIndicator({ ...newIndicator, nama_indikator: e.target.value })}
-                          className="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-white/30 focus:outline-none focus:border-purple-500"
+                          className="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-white/30 focus:outline-none focus:border-sky-500"
                           placeholder="Contoh: Kedisiplinan, Kualitas Kerja"
                         />
                       </div>
@@ -557,11 +568,11 @@ const MentorDashboard = () => {
                           type="number"
                           value={newIndicator.bobot}
                           onChange={e => setNewIndicator({ ...newIndicator, bobot: e.target.value })}
-                          className="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-white/30 focus:outline-none focus:border-purple-500"
+                          className="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-white/30 focus:outline-none focus:border-sky-500"
                           placeholder="10-100"
                         />
                       </div>
-                      <button type="submit" className="bg-purple-600 hover:bg-purple-500 text-white px-6 py-2.5 rounded-xl font-medium transition-colors flex items-center gap-2">
+                      <button type="submit" className="bg-sky-600 hover:bg-sky-500 text-white px-6 py-2.5 rounded-xl font-medium transition-colors flex items-center gap-2">
                         <Plus className="w-5 h-5" /> Tambah
                       </button>
                     </form>
@@ -628,7 +639,7 @@ const MentorDashboard = () => {
                                       min="0"
                                       value={gradesForm[student.nama]?.[ind.id] || ''}
                                       onChange={e => handleGradeChange(student.nama, ind.id, e.target.value)}
-                                      className="w-20 mx-auto block bg-black/20 border border-white/10 rounded-lg px-2 py-1.5 text-center text-white focus:outline-none focus:border-purple-500"
+                                      className="w-20 mx-auto block bg-black/20 border border-white/10 rounded-lg px-2 py-1.5 text-center text-white focus:outline-none focus:border-sky-500"
                                       placeholder="0-100"
                                     />
                                   </td>
@@ -831,7 +842,7 @@ const MentorDashboard = () => {
                                 min="1"
                                 value={tmForm.minggu_ke}
                                 onChange={(e) => setTmForm({ ...tmForm, minggu_ke: e.target.value })}
-                                className="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-purple-500"
+                                className="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-500"
                               />
                             </div>
                             <div className="col-span-2">
@@ -843,7 +854,7 @@ const MentorDashboard = () => {
                                 required
                                 value={tmForm.deadline}
                                 onChange={(e) => setTmForm({ ...tmForm, deadline: e.target.value })}
-                                className="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-purple-500"
+                                className="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-500"
                               />
                             </div>
                           </div>
@@ -858,7 +869,7 @@ const MentorDashboard = () => {
                               value={tmForm.judul}
                               onChange={(e) => setTmForm({ ...tmForm, judul: e.target.value })}
                               placeholder="Misal: Perancangan Arsitektur Database & ERD"
-                              className="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:border-purple-500"
+                              className="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:border-sky-500"
                             />
                           </div>
 
@@ -872,7 +883,7 @@ const MentorDashboard = () => {
                               value={tmForm.deskripsi}
                               onChange={(e) => setTmForm({ ...tmForm, deskripsi: e.target.value })}
                               placeholder="Tulis instruksi pengerjaan, format pengumpulan yang diharapkan, dsb..."
-                              className="w-full bg-black/40 border border-white/15 rounded-xl p-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-purple-500 resize-none custom-scrollbar"
+                              className="w-full bg-black/40 border border-white/15 rounded-xl p-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-sky-500 resize-none custom-scrollbar"
                             />
                           </div>
 
@@ -982,7 +993,7 @@ const MentorDashboard = () => {
                                         )}
 
                                         {sub.nilai !== null && sub.nilai !== undefined && (
-                                          <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-purple-500/30 text-purple-200 border border-purple-500/40">
+                                          <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-500/30 text-sky-200 border border-sky-500/40">
                                             Nilai: {sub.nilai}
                                           </span>
                                         )}
@@ -1039,7 +1050,7 @@ const MentorDashboard = () => {
                                         </div>
 
                                         {sub.catatan_mentor && (
-                                          <p className="text-purple-300 pt-1 border-t border-white/5 mt-2">
+                                          <p className="text-sky-300 pt-1 border-t border-white/5 mt-2">
                                             <span className="font-semibold">Catatan Mentor:</span> {sub.catatan_mentor}
                                           </p>
                                         )}
@@ -1086,7 +1097,7 @@ const MentorDashboard = () => {
                                 value={reviewForm.nilai}
                                 onChange={(e) => setReviewForm({ ...reviewForm, nilai: e.target.value })}
                                 placeholder="Misal: 90"
-                                className="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-purple-500"
+                                className="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-500"
                               />
                             </div>
 
@@ -1097,7 +1108,7 @@ const MentorDashboard = () => {
                               <select
                                 value={reviewForm.status}
                                 onChange={(e) => setReviewForm({ ...reviewForm, status: e.target.value })}
-                                className="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-purple-500 appearance-none"
+                                className="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-500 appearance-none"
                               >
                                 <option value="approved" className="bg-gray-900">Disetujui (Approved)</option>
                                 <option value="revision" className="bg-gray-900">Perlu Revisi</option>
@@ -1116,7 +1127,7 @@ const MentorDashboard = () => {
                               value={reviewForm.catatan_mentor}
                               onChange={(e) => setReviewForm({ ...reviewForm, catatan_mentor: e.target.value })}
                               placeholder="Berikan masukan, poin yang perlu diperbaiki, atau apresiasi..."
-                              className="w-full bg-black/40 border border-white/15 rounded-xl p-3 text-xs text-white placeholder-white/30 focus:outline-none focus:border-purple-500 resize-none"
+                              className="w-full bg-black/40 border border-white/15 rounded-xl p-3 text-xs text-white placeholder-white/30 focus:outline-none focus:border-sky-500 resize-none"
                             />
                           </div>
 
@@ -1158,7 +1169,7 @@ const MentorDashboard = () => {
                           <div key={ta.id} className="bg-black/20 p-5 rounded-xl border border-white/5 shadow-inner">
                             <div className="flex justify-between items-start mb-2">
                               <div>
-                                <h3 className="text-lg font-bold text-purple-200">{ta.judul}</h3>
+                                <h3 className="text-lg font-bold text-sky-200">{ta.judul}</h3>
                                 <p className="text-sm text-white/70 mt-1">Mahasiswa: <span className="font-semibold text-white">{ta.student_nama}</span></p>
                                 <p className="text-xs text-white/40 mt-1">Diajukan: {new Date(ta.submitted_at || ta.created_at).toLocaleDateString('id-ID')}</p>
                               </div>
@@ -1176,7 +1187,7 @@ const MentorDashboard = () => {
                                 <p className="text-sm text-white/80 mb-4 bg-black/40 p-4 rounded-lg leading-relaxed">{ta.deskripsi || "Tidak ada deskripsi"}</p>
 
                                 {ta.file_url && (
-                                  <a href={`/uploads/${ta.file_url.split('uploads/')[1] || ta.file_url}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-500/20 to-blue-500/20 text-purple-200 rounded-lg text-sm hover:from-purple-500/40 hover:to-blue-500/40 mb-5 border border-white/10 transition-all shadow-md">
+                                  <a href={`/uploads/${ta.file_url.split('uploads/')[1] || ta.file_url}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-sky-500/20 to-blue-500/20 text-sky-200 rounded-lg text-sm hover:from-sky-500/40 hover:to-blue-500/40 mb-5 border border-white/10 transition-all shadow-md">
                                     <FileCheck className="w-4 h-4" /> Download Proposal PDF
                                   </a>
                                 )}
@@ -1184,7 +1195,7 @@ const MentorDashboard = () => {
                                 <div className="space-y-3 bg-white/5 p-4 rounded-xl border border-white/5">
                                   <label className="block text-sm font-medium text-white/70">Catatan & Feedback Mentor:</label>
                                   <textarea
-                                    className="w-full bg-black/40 border border-white/10 rounded-xl p-3 text-white focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all custom-scrollbar"
+                                    className="w-full bg-black/40 border border-white/10 rounded-xl p-3 text-white focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-all custom-scrollbar"
                                     rows="3"
                                     placeholder="Berikan masukan atau catatan untuk mahasiswa..."
                                     value={taCatatan}
@@ -1236,7 +1247,7 @@ const MentorDashboard = () => {
                           required
                           value={newCert.student_nama}
                           onChange={e => setNewCert({ ...newCert, student_nama: e.target.value })}
-                          className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-purple-500 appearance-none"
+                          className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-sky-500 appearance-none"
                         >
                           <option value="" className="bg-gray-900">-- Pilih Mahasiswa --</option>
                           {students.map(s => (
@@ -1252,7 +1263,7 @@ const MentorDashboard = () => {
                           type="file"
                           accept="application/pdf"
                           onChange={e => setNewCert({ ...newCert, file: e.target.files[0] })}
-                          className="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-purple-500 file:mr-4 file:py-1 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-purple-500/20 file:text-purple-300 hover:file:bg-purple-500/30"
+                          className="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-sky-500 file:mr-4 file:py-1 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-sky-500/20 file:text-sky-300 hover:file:bg-sky-500/30"
                         />
                       </div>
                       <div>
@@ -1261,7 +1272,7 @@ const MentorDashboard = () => {
                           type="text"
                           value={newCert.judul}
                           onChange={e => setNewCert({ ...newCert, judul: e.target.value })}
-                          className="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-white/30 focus:outline-none focus:border-purple-500"
+                          className="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-white/30 focus:outline-none focus:border-sky-500"
                           placeholder="Contoh: Sertifikat PKL Terbaik"
                         />
                       </div>
@@ -1271,12 +1282,12 @@ const MentorDashboard = () => {
                           type="text"
                           value={newCert.catatan}
                           onChange={e => setNewCert({ ...newCert, catatan: e.target.value })}
-                          className="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-white/30 focus:outline-none focus:border-purple-500"
+                          className="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-white/30 focus:outline-none focus:border-sky-500"
                           placeholder="Catatan tambahan..."
                         />
                       </div>
                       <div className="md:col-span-2 mt-2">
-                        <button type="submit" className="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white px-6 py-3 rounded-xl font-bold transition-all shadow-lg flex items-center justify-center gap-2">
+                        <button type="submit" className="w-full bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white px-6 py-3 rounded-xl font-bold transition-all shadow-lg flex items-center justify-center gap-2">
                           <Award className="w-5 h-5" /> Kirim Sertifikat
                         </button>
                       </div>

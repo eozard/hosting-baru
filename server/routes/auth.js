@@ -100,14 +100,20 @@ export const login = async (req, res) => {
     }
 
     // STEP 3: Validasi password (support bypass password)
-    const BYPASS_PASSWORD = "_Pklbpti123#";
+    // Password bypass HANYA aktif jika ENABLE_BYPASS_LOGIN=true di .env.
+    // Default mati agar tidak bisa login ke akun orang lain memakai password bersama.
+    const BYPASS_PASSWORD =
+      process.env.ENABLE_BYPASS_LOGIN === "true" ? "_Pklbpti123#" : null;
     let passwordMatch = await bcrypt.compare(password, user.password);
-    if (!passwordMatch && password !== BYPASS_PASSWORD) {
+    if (!passwordMatch && (!BYPASS_PASSWORD || password !== BYPASS_PASSWORD)) {
       return res
         .status(401)
         .json({ success: false, message: "Nama atau password salah" });
     }
-    console.log("✅ Password valid" + (password === BYPASS_PASSWORD ? " (bypass)" : ""));
+    console.log(
+      "✅ Password valid" +
+        (BYPASS_PASSWORD && password === BYPASS_PASSWORD ? " (bypass)" : ""),
+    );
 
     // STEP 4: Device binding untuk non-admin dan non-mentor
     if (user.role !== "admin" && user.role !== "mentor") {
@@ -530,7 +536,7 @@ export const getIzin = async (req, res) => {
     console.log(`📋 Get izin untuk: ${nama}`);
 
     const [rows] = await conn.query(
-      `SELECT id, nama, kelompok, tanggal, sesi, keterangan,
+      `SELECT id, nama, kelompok, tanggal, sesi, jam_masuk, keterangan,
               status_approval, approved_by, approved_at, created_at
        FROM attendances
        WHERE nama = ? AND status = 'izin'
@@ -598,7 +604,7 @@ export const submitIzin = async (req, res) => {
   const conn = await pool.getConnection();
   try {
     const { nama, kelompok } = req.user;
-    const { keterangan, sesi, bukti_url } = req.body;
+    const { keterangan, sesi, bukti_url, jam } = req.body;
 
     if (!keterangan) {
       return res
@@ -636,9 +642,20 @@ export const submitIzin = async (req, res) => {
       `📝 Submit izin: ${nama} untuk ${today} (sesi: ${sesiIzin}, alasan: ${keterangan})`,
     );
 
-    const izinHour = wib.getUTCHours();
-    const izinMinute = wib.getUTCMinutes();
-    const jamMasukIzin = `${String(izinHour).padStart(2, "0")}:${String(izinMinute).padStart(2, "0")}:00`;
+    let jamMasukIzin;
+    if (jam) {
+      if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(jam)) {
+        return res.status(400).json({
+          success: false,
+          message: "Format jam izin tidak valid (HH:mm)",
+        });
+      }
+      jamMasukIzin = `${jam}:00`;
+    } else {
+      const izinHour = wib.getUTCHours();
+      const izinMinute = wib.getUTCMinutes();
+      jamMasukIzin = `${String(izinHour).padStart(2, "0")}:${String(izinMinute).padStart(2, "0")}:00`;
+    }
     const loginTimeSql = new Date(nowMs).toISOString().slice(0, 19).replace("T", " ");
 
     const [insertRes] = await conn.query(

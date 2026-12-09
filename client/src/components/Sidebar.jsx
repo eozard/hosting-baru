@@ -15,7 +15,7 @@ const Sidebar = ({
   onCloseMobile,
   theme = "blue",
 }) => {
-  const isPurple = theme === "purple";
+  const isPurple = theme === "sky";
   const sidebarContent = (
     <>
       <div className="border-b border-white/10 p-4">
@@ -23,7 +23,7 @@ const Sidebar = ({
           <div className="flex items-center gap-3">
             <div className={`relative flex h-10 w-10 flex-shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/20 shadow-lg ${
               isPurple
-                ? "bg-gradient-to-br from-purple-600 to-indigo-700"
+                ? "bg-gradient-to-br from-sky-600 to-indigo-700"
                 : "bg-gradient-to-br from-blue-500 to-indigo-500"
             }`}>
               <div className="absolute inset-0 animate-pulse bg-white/20" />
@@ -33,7 +33,7 @@ const Sidebar = ({
               <h1 className="text-base font-extrabold tracking-tight text-white drop-shadow-md">
                 {title}
               </h1>
-              <p className={`text-[11px] font-medium ${isPurple ? "text-purple-200" : "text-blue-200"}`}>{subtitle}</p>
+              <p className={`text-[11px] font-medium ${isPurple ? "text-sky-200" : "text-blue-200"}`}>{subtitle}</p>
             </div>
           </div>
 
@@ -65,7 +65,7 @@ const Sidebar = ({
             <p className="truncate text-[13px] font-bold text-white drop-shadow-sm">
               {user?.nama || "User"}
             </p>
-            <p className={`truncate text-[11px] ${isPurple ? "text-purple-200" : "text-blue-200"}`}>
+            <p className={`truncate text-[11px] ${isPurple ? "text-sky-200" : "text-blue-200"}`}>
               {user?.role === "admin"
                 ? "Administrator"
                 : user?.role === "admin_pendaftaran"
@@ -79,7 +79,7 @@ const Sidebar = ({
       </div>
 
       <nav className="custom-scrollbar flex-1 space-y-1.5 overflow-y-auto p-3">
-        <p className={`mb-3 px-2 text-[10px] font-bold uppercase tracking-[0.22em] ${isPurple ? "text-purple-200/70" : "text-blue-200/70"}`}>
+        <p className={`mb-3 px-2 text-[10px] font-bold uppercase tracking-[0.22em] ${isPurple ? "text-sky-200/70" : "text-blue-200/70"}`}>
           Menu utama
         </p>
         {menuItems.map((item) => {
@@ -97,14 +97,14 @@ const Sidebar = ({
               className={`flex w-full items-center gap-3 rounded-2xl border px-3.5 py-3 text-[13px] font-medium transition-all duration-300 ${
                 isActive
                   ? isPurple
-                    ? "border-purple-400/30 bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg shadow-purple-900/30"
+                    ? "border-sky-400/30 bg-gradient-to-r from-sky-600 to-indigo-600 text-white shadow-lg shadow-sky-900/30"
                     : "border-white/20 bg-gradient-to-r from-blue-500/80 to-indigo-500/80 text-white shadow-lg"
                   : isPurple
-                    ? "border-transparent text-purple-100 hover:bg-white/10 hover:text-white"
+                    ? "border-transparent text-sky-100 hover:bg-white/10 hover:text-white"
                     : "border-transparent text-blue-100 hover:bg-white/10 hover:text-white"
               }`}
             >
-              <Icon className={`h-4 w-4 ${isActive ? "text-white" : isPurple ? "text-purple-300" : "text-blue-300"}`} />
+              <Icon className={`h-4 w-4 ${isActive ? "text-white" : isPurple ? "text-sky-300" : "text-blue-300"}`} />
               {item.label}
             </button>
           );
@@ -115,7 +115,7 @@ const Sidebar = ({
         <button
           type="button"
           onClick={onLogout}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl border border-red-500/30 bg-red-500/20 px-4 py-3 text-[13px] font-medium text-red-100 transition-all duration-300 hover:bg-red-500/40 hover:text-white"
+          className="flex w-full items-center justify-center gap-2 rounded-2xl border border-red-400/60 bg-red-600 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-red-950/30 transition-all duration-300 hover:bg-red-500 hover:text-white focus:outline-none focus:ring-2 focus:ring-red-300"
         >
           <LogOut className="h-4 w-4" />
           Logout

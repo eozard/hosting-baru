@@ -22,6 +22,13 @@ const PendaftaranPage = () => {
   const [transkrip, setTranskrip] = useState(null);
   const [suratPersetujuan, setSuratPersetujuan] = useState(null);
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [kode, setKode] = useState("");
+  const [verifikasiLoading, setVerifikasiLoading] = useState(false);
+  const [verifikasiPesan, setVerifikasiPesan] = useState("");
+  const [terverifikasi, setTerverifikasi] = useState(false);
+  const [pendaftaranTerkirim, setPendaftaranTerkirim] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
@@ -50,6 +57,14 @@ const PendaftaranPage = () => {
       setError("Nama, NIM, divisi, dan email wajib diisi");
       return;
     }
+    if (password.length < 8) {
+      setError("Password minimal 8 karakter");
+      return;
+    }
+    if (password !== confirmPassword) {
+      setError("Konfirmasi password tidak sama");
+      return;
+    }
     if (!cv || !transkrip || !suratPersetujuan) {
       setError("Semua file PDF wajib diunggah");
       return;
@@ -63,6 +78,7 @@ const PendaftaranPage = () => {
       formData.append("nim", nim);
       formData.append("divisi", divisi);
       formData.append("email", email);
+      formData.append("password", password);
       formData.append("cv", cv);
       formData.append("transkrip", transkrip);
       formData.append("surat_persetujuan", suratPersetujuan);
@@ -71,12 +87,66 @@ const PendaftaranPage = () => {
         headers: { "Content-Type": "multipart/form-data" },
       });
 
-      setSuccess(true);
+      // Tetap di halaman pendaftaran, langsung tampilkan kolom verifikasi di bawah email
+      setPendaftaranTerkirim(true);
     } catch (err) {
       const message = err.response?.data?.message || "Gagal mengirim pendaftaran";
+      // Kalau email/NIM sudah terdaftar, tetap buka kolom verifikasi supaya
+      // pendaftar bisa verifikasi data lama atau kirim ulang kode.
+      if (err.response?.status === 409) {
+        setPendaftaranTerkirim(true);
+        setVerifikasiPesan("Email/NIM sudah terdaftar. Gunakan kolom verifikasi di bawah.");
+      }
       setError(message);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleVerifikasi = async (e) => {
+    e.preventDefault();
+    setVerifikasiPesan("");
+    if (!email) {
+      setVerifikasiPesan("Isi kolom Email terlebih dahulu.");
+      return;
+    }
+    if (!/^\d{6}$/.test(kode)) {
+      setVerifikasiPesan("Kode harus berupa 6 angka");
+      return;
+    }
+    setVerifikasiLoading(true);
+    try {
+      const res = await axios.post(`${API_URL}/pendaftaran/verify-email`, {
+        email,
+        code: kode,
+      });
+      setVerifikasiPesan(res.data.message);
+      if (res.data.success) {
+        setTerverifikasi(true);
+        // Kalau belum mendaftar, tetap di form untuk melanjutkan pendaftaran.
+        if (!res.data.pre_registration) setSuccess(true);
+      }
+    } catch (err) {
+      setVerifikasiPesan(err.response?.data?.message || "Gagal memverifikasi email");
+    } finally {
+      setVerifikasiLoading(false);
+    }
+  };
+
+  const handleKirimCode = async () => {
+    setVerifikasiPesan("");
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setVerifikasiPesan("Isi kolom Email terlebih dahulu.");
+      return;
+    }
+    setVerifikasiLoading(true);
+    try {
+      const res = await axios.post(`${API_URL}/pendaftaran/resend-code`, { email });
+      setVerifikasiPesan(res.data.message);
+    } catch (err) {
+      setVerifikasiPesan(err.response?.data?.message || "Gagal mengirim ulang kode");
+    } finally {
+      setVerifikasiLoading(false);
     }
   };
 
@@ -84,10 +154,10 @@ const PendaftaranPage = () => {
     return (
       <div className="min-h-screen flex items-center justify-center relative overflow-hidden">
         {/* Background with gradient and pattern */}
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-indigo-700 to-purple-800">
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-indigo-700 to-sky-800">
           <div className="absolute inset-0 overflow-hidden">
             <div className="absolute -top-40 -right-40 w-96 h-96 bg-white/10 rounded-full blur-3xl animate-pulse" />
-            <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-pulse delay-1000" />
+            <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-sky-500/20 rounded-full blur-3xl animate-pulse delay-1000" />
             <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-500/10 rounded-full blur-3xl" />
           </div>
           <div
@@ -106,8 +176,10 @@ const PendaftaranPage = () => {
             <h2 className="text-3xl font-bold text-gray-900 mb-4">
               Pendaftaran Berhasil!
             </h2>
-            <p className="text-gray-600 mb-8 leading-relaxed">
-              Data pendaftaran kamu telah berhasil dikirim. Silakan tunggu informasi selanjutnya yang akan dikirimkan melalui email.
+            <p className="mb-6 leading-relaxed text-gray-600">
+              Data pendaftaran dan verifikasi email kamu{" "}
+              <strong className="text-gray-900">berhasil</strong>. Admin akan
+              memverifikasi data dan menentukan divisi kamu.
             </p>
             <div className="space-y-3">
               <button
@@ -144,10 +216,10 @@ const PendaftaranPage = () => {
   return (
     <div className="min-h-screen flex items-center justify-center relative overflow-hidden py-12">
       {/* Background with gradient and pattern */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-indigo-700 to-purple-800 fixed">
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-indigo-700 to-sky-800 fixed">
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute -top-40 -right-40 w-96 h-96 bg-white/10 rounded-full blur-3xl animate-pulse" />
-          <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-pulse delay-1000" />
+          <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-sky-500/20 rounded-full blur-3xl animate-pulse delay-1000" />
           <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-500/10 rounded-full blur-3xl" />
         </div>
         <div
@@ -223,6 +295,88 @@ const PendaftaranPage = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     disabled={loading}
+                  />
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-blue-200 bg-blue-50/80 p-4">
+                  <p className="text-sm font-semibold text-blue-900">
+                    Verifikasi Email
+                  </p>
+                  <p className="mt-1 text-xs text-blue-800">
+                    Klik <strong>Kirim Code</strong> untuk mengirim kode 6 angka ke
+                    email, lalu masukkan kodenya dan klik <strong>Verifikasi Email</strong>.
+                  </p>
+                  <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={6}
+                      placeholder="000000"
+                      value={kode}
+                      onChange={(e) => setKode(e.target.value.replace(/\D/g, ""))}
+                      className="w-full rounded-xl border-2 border-blue-200 bg-white px-4 py-2.5 text-center text-xl font-bold tracking-[0.35em] text-gray-900 outline-none focus:border-blue-500 sm:w-48"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleVerifikasi}
+                      disabled={verifikasiLoading}
+                      className="flex-1 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:opacity-50"
+                    >
+                      {verifikasiLoading ? "Memproses..." : "Verifikasi Email"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleKirimCode}
+                      disabled={verifikasiLoading}
+                      className="rounded-xl border border-blue-300 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-100 disabled:opacity-50"
+                    >
+                      Kirim Code
+                    </button>
+                  </div>
+                  {verifikasiPesan && (
+                    <p className="mt-2 text-xs font-medium text-blue-900">
+                      {verifikasiPesan}
+                    </p>
+                  )}
+                  {terverifikasi && (
+                    <p className="mt-2 text-xs font-semibold text-emerald-700">
+                      ✅ Email berhasil diverifikasi
+                    </p>
+                  )}
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    Password <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="password"
+                    minLength={8}
+                    autoComplete="new-password"
+                    className="w-full px-4 py-3.5 bg-gray-50 border-2 border-gray-200 hover:border-gray-300 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10 rounded-xl text-gray-900 transition-all duration-200"
+                    placeholder="Minimal 8 karakter"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    disabled={loading}
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    Ulangi Password <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="password"
+                    minLength={8}
+                    autoComplete="new-password"
+                    className="w-full px-4 py-3.5 bg-gray-50 border-2 border-gray-200 hover:border-gray-300 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10 rounded-xl text-gray-900 transition-all duration-200"
+                    placeholder="Masukkan lagi password"
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    disabled={loading}
+                    required
                   />
                 </div>
               </div>
@@ -339,14 +493,16 @@ const PendaftaranPage = () => {
                 <button
                   type="submit"
                   className={`w-full py-4 px-6 rounded-xl font-semibold text-white transition-all duration-300 flex items-center justify-center gap-3 shadow-lg ${
-                    loading
+                    loading || pendaftaranTerkirim
                       ? "bg-gray-400 cursor-not-allowed shadow-none"
                       : "bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 hover:shadow-xl hover:scale-[1.02] active:scale-[0.98]"
                   }`}
-                  disabled={loading}
+                  disabled={loading || pendaftaranTerkirim}
                 >
                   {loading ? (
                     <Loader2 className="w-5 h-5 animate-spin" />
+                  ) : pendaftaranTerkirim ? (
+                    "Pendaftaran Terkirim"
                   ) : (
                     <>
                       <UserPlus className="w-5 h-5" />

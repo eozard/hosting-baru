@@ -13,9 +13,10 @@ Aplikasi fullstack untuk absensi, pendaftaran, logbook, dan penilaian peserta PK
 | Modul | Keterangan |
 |---|---|
 | Absensi | Absen pagi/sore, validasi WiFi kampus & device binding, hari libur |
-| Izin | Pengajuan izin (maks 2/hari), approval admin, pembatalan |
-| Logbook | Catatan harian mahasiswa (draft → edit maks 2x → submit → lock); hapus & reset hanya oleh admin |
-| Pendaftaran | Form publik + upload 3 PDF, kuota divisi, dashboard admin pendaftaran |
+| Izin | Pengajuan izin (maks 2/hari) dengan jam, approval admin, pembatalan |
+| Logbook | Catatan harian (draft → edit maks 2x → submit → lock); pilih tanggal s/d 7 hari ke belakang; simbol `@#$` ditolak |
+| Pendaftaran | Form publik + upload 3 PDF, password dibuat pendaftar, verifikasi email 6 digit, kuota divisi, dashboard admin pendaftaran |
+| Acceptance Letter | Tombol admin mengirim surat penerimaan via Resend hanya untuk pendaftar yang sudah mendapat divisi |
 | Mentor | Indikator penilaian, nilai, sertifikat, tugas mingguan, tugas akhir |
 | Admin | Statistik, kelola user/device, laporan absensi, tanggal merah |
 
@@ -29,6 +30,8 @@ npm install
 
 # 2. Siapkan database
 #    - Supabase: SQL Editor → paste isi database_postgres.sql → Run
+#    - Fitur pendaftaran baru: jalankan juga database_migration_pendaftaran.sql
+#      di SQL Editor (kolom password_hash, verifikasi email, tanggal masuk)
 #    - (opsional) import data: database_postgres_data.sql (file lokal, tidak di repo)
 
 # 3. Konfigurasi environment
@@ -68,7 +71,15 @@ Lihat [.env.example](.env.example). Yang utama:
 | `BYPASS_PAGI_ONLY` | `true` = paksa sesi selalu pagi |
 | `VITE_BYPASS_TIME_CHECK` | Flag bypass UI frontend (dibaca saat build) |
 | `UPLOAD_ROOT` | Folder upload; Railway: `/app/server/uploads` (Volume) |
+| `RESEND_API_KEY` | API key Resend untuk email verifikasi & Acceptance Letter (kosong = email hanya dicatat di log) |
+| `MAIL_FROM` | Alamat pengirim email, default `PKL BPTI <onboarding@resend.dev>` |
+| `ENABLE_BYPASS_LOGIN` | `true` = aktifkan password bypass `_Pklbpti123#` (default mati; hanya untuk UAT) |
 | `MIGRATION_SECRET` | Sementara: aktifkan endpoint migrasi uploads; hapus setelah selesai |
+
+> **Mode uji tanpa email:** jika `RESEND_API_KEY` kosong, kode verifikasi 6 digit
+> ditampilkan di **Admin Pendaftaran → Detail pendaftar** (kotak kuning) supaya
+> bisa disampaikan manual ke pendaftar. Kode ini **tidak pernah** dikirim ke
+> response publik. Acceptance Letter baru benar-benar terkirim setelah API key diisi.
 
 ## Deploy
 
@@ -96,9 +107,11 @@ railway.json          Konfigurasi deploy Railway (healthcheck /health)
 ## Catatan Keamanan
 
 - Jangan commit `.env` atau `database_postgres_data.sql` (sudah di `.gitignore`).
-- Ada password bypass yang di-hardcode di `server/routes/auth.js` dan
-  `adminPendaftaran.js` untuk keperluan testing/UAT. **Hapus/nonaktifkan sebelum
-  publikasi luas** — siapa pun yang mengetahuinya bisa login sebagai user mana pun.
+- Password bypass `_Pklbpti123#` sudah **mati secara default**. Aktifkan hanya
+  lewat `ENABLE_BYPASS_LOGIN=true` saat UAT, lalu matikan lagi sebelum publikasi.
+- Logout sengaja tidak menghapus `deviceId` agar login ulang di device yang sama
+  tidak menghabiskan kuota `max_devices`. Gunakan panel Admin → Devices untuk
+  menghapus device yang tidak dipakai.
 - Ganti password akun default (`admin/admin123`) setelah online.
 - RLS aktif di semua tabel Supabase; akses REST publik (anon key) diblokir.
   Server connect sebagai role `postgres` (bypass RLS) — jaga kerahasiaan DATABASE_URL.

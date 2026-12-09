@@ -13,11 +13,11 @@ const LandingPage = () => {
   return (
     <div className="min-h-screen flex items-center justify-center relative overflow-hidden">
       {/* Background with gradient and pattern */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-indigo-700 to-purple-800">
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-indigo-700 to-sky-800">
         {/* Animated background shapes */}
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute -top-40 -right-40 w-96 h-96 bg-white/10 rounded-full blur-3xl animate-pulse" />
-          <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-pulse delay-1000" />
+          <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-sky-500/20 rounded-full blur-3xl animate-pulse delay-1000" />
           <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-500/10 rounded-full blur-3xl" />
         </div>
 
@@ -64,7 +64,7 @@ const LandingPage = () => {
               onClick={() => navigate("/absen")}
               className="group relative flex flex-col items-center justify-center p-8 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-blue-400/50 rounded-2xl transition-all duration-300 hover:shadow-xl hover:-translate-y-1 overflow-hidden"
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity" />
               <div className="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 group-hover:bg-blue-500 transition-all duration-300">
                 <LogIn className="w-8 h-8 text-blue-300 group-hover:text-white" />
               </div>
@@ -72,7 +72,7 @@ const LandingPage = () => {
               <span className="text-sm text-blue-100/70 text-center mb-4">
                 Login untuk absensi harian
               </span>
-              <div className="mt-auto flex items-center text-blue-400 text-sm font-medium opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all">
+              <div className="mt-auto flex items-center text-blue-400 text-sm font-medium opacity-100 md:opacity-0 md:group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all">
                 Masuk Portal <ChevronRight className="w-4 h-4 ml-1" />
               </div>
             </button>
@@ -83,7 +83,7 @@ const LandingPage = () => {
               onClick={() => navigate("/mentor-login")}
               className="group relative flex flex-col items-center justify-center p-8 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-amber-400/50 rounded-2xl transition-all duration-300 hover:shadow-xl hover:-translate-y-1 overflow-hidden"
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity" />
               <div className="w-16 h-16 bg-amber-500/20 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 group-hover:bg-amber-500 transition-all duration-300">
                 <GraduationCap className="w-8 h-8 text-amber-300 group-hover:text-white" />
               </div>
@@ -91,7 +91,7 @@ const LandingPage = () => {
               <span className="text-sm text-blue-100/70 text-center mb-4">
                 Login bimbingan & monitoring PKL
               </span>
-              <div className="mt-auto flex items-center text-amber-400 text-sm font-medium opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all">
+              <div className="mt-auto flex items-center text-amber-400 text-sm font-medium opacity-100 md:opacity-0 md:group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all">
                 Masuk Portal <ChevronRight className="w-4 h-4 ml-1" />
               </div>
             </button>

@@ -38,6 +38,26 @@ const todayDate = () => {
   return wib.toISOString().slice(0, 10);
 };
 
+// Tanggal yang diperbolehkan: hari ini sampai 7 hari ke belakang (WIB).
+const resolveTanggal = (value) => {
+  if (!value) return todayDate();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  const asked = new Date(`${value}T00:00:00Z`);
+  if (Number.isNaN(asked.getTime())) return null;
+  const today = new Date(`${todayDate()}T00:00:00Z`);
+  const diff = Math.round((today - asked) / 86400000);
+  if (diff < 0 || diff > 7) return null;
+  return value;
+};
+
+// Teks logbook: huruf, angka, spasi, dan tanda baca umum. Simbol @ # $ dll ditolak.
+const TEKS_DIZINKAN = /^[\p{L}\p{N}\s.,;:!?()\-_/'"\n\r]+$/u;
+const validasiTeks = (teks) =>
+  typeof teks === "string" && teks.trim().length > 0 && TEKS_DIZINKAN.test(teks);
+
+const pesanTeks =
+  "Teks hanya boleh berisi huruf, angka, dan tanda baca umum (.,;:!?()-_/'\"'). Simbol seperti @ # $ tidak diperbolehkan";
+
 const formatLogbook = (row) => ({
   id: row.id,
   user_id: row.user_id,
@@ -99,13 +119,19 @@ router.get("/logbook", verifyToken, isMahasiswa, async (req, res) => {
 router.get("/logbook/today", verifyToken, isMahasiswa, async (req, res) => {
   const conn = await pool.getConnection();
   try {
-    const today = todayDate();
+    const tanggal = resolveTanggal(req.query.tanggal);
+    if (!tanggal) {
+      return res.status(400).json({
+        success: false,
+        message: "Tanggal tidak valid (maksimal 7 hari ke belakang)",
+      });
+    }
     const [rows] = await conn.query(
       "SELECT * FROM logbook WHERE nama = ? AND tanggal = ? LIMIT 1",
-      [req.user.nama, today],
+      [req.user.nama, tanggal],
     );
     const data = rows[0] ? formatLogbook(rows[0]) : null;
-    return res.json({ success: true, data, tanggal: today });
+    return res.json({ success: true, data, tanggal });
   } catch (err) {
     console.error("Fetch today logbook error:", err);
     return res.status(500).json({ success: false, message: "Server error" });
@@ -157,14 +183,21 @@ router.get("/logbook/:id", verifyToken, isMahasiswa, async (req, res) => {
 router.post("/logbook", verifyToken, isMahasiswa, async (req, res) => {
   const conn = await pool.getConnection();
   try {
-    const { kegiatan, kendala } = req.body;
-    if (!kegiatan || !kegiatan.trim()) {
-      return res
-        .status(400)
-        .json({ success: false, message: "Kegiatan wajib diisi" });
+    const { kegiatan, kendala, tanggal } = req.body;
+    if (!validasiTeks(kegiatan)) {
+      return res.status(400).json({ success: false, message: pesanTeks });
+    }
+    if (kendala && !validasiTeks(kendala)) {
+      return res.status(400).json({ success: false, message: pesanTeks });
     }
 
-    const tanggalFinal = todayDate();
+    const tanggalFinal = resolveTanggal(tanggal);
+    if (!tanggalFinal) {
+      return res.status(400).json({
+        success: false,
+        message: "Tanggal tidak valid (maksimal 7 hari ke belakang)",
+      });
+    }
 
     const [existingRows] = await conn.query(
       "SELECT id, status FROM logbook WHERE nama = ? AND tanggal = ? LIMIT 1",
@@ -173,7 +206,7 @@ router.post("/logbook", verifyToken, isMahasiswa, async (req, res) => {
     if (existingRows.length > 0) {
       return res.status(409).json({
         success: false,
-        message: `Sudah ada logbook untuk hari ini (status: ${existingRows[0].status})`,
+        message: `Sudah ada logbook untuk tanggal ${tanggalFinal} (status: ${existingRows[0].status})`,
         data: formatLogbook(existingRows[0]),
       });
     }
@@ -222,10 +255,11 @@ router.put("/logbook/:id", verifyToken, isMahasiswa, async (req, res) => {
     }
 
     const { kegiatan, kendala } = req.body;
-    if (!kegiatan || !kegiatan.trim()) {
-      return res
-        .status(400)
-        .json({ success: false, message: "Kegiatan wajib diisi" });
+    if (!validasiTeks(kegiatan)) {
+      return res.status(400).json({ success: false, message: pesanTeks });
+    }
+    if (kendala && !validasiTeks(kendala)) {
+      return res.status(400).json({ success: false, message: pesanTeks });
     }
 
     const [existingRows] = await conn.query(

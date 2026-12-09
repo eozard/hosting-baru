@@ -67,6 +67,14 @@ const MentorLoginPage = () => {
           return;
         }
 
+        // Hapus sesi portal lain supaya tidak tertukar akun
+        [
+          "adminPendaftaranToken",
+          "adminPendaftaranUser",
+          "admin_pendaftaran_token",
+          "admin_pendaftaran_user",
+        ].forEach((key) => localStorage.removeItem(key));
+
         setSuccess("Login berhasil! Mengalihkan...");
 
         // Save token and user
@@ -98,13 +106,13 @@ const MentorLoginPage = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center relative overflow-hidden">
-      {/* Background with dark purple gradient and pattern */}
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-purple-950 to-indigo-950">
+      {/* Background with dark sky gradient and pattern */}
+      <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-sky-950 to-indigo-950">
         {/* Animated background shapes */}
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-40 -right-40 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl animate-pulse" />
-          <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-fuchsia-600/20 rounded-full blur-3xl animate-pulse delay-1000" />
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-purple-800/15 rounded-full blur-3xl" />
+          <div className="absolute -top-40 -right-40 w-96 h-96 bg-sky-600/20 rounded-full blur-3xl animate-pulse" />
+          <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-pulse delay-1000" />
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-sky-800/15 rounded-full blur-3xl" />
         </div>
 
         {/* Grid pattern overlay */}
@@ -159,7 +167,7 @@ const MentorLoginPage = () => {
               </div>
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center">
-                  <Shield className="w-5 h-5 text-purple-400" />
+                  <Shield className="w-5 h-5 text-sky-400" />
                 </div>
                 <div>
                   <p className="text-2xl font-bold">100%</p>
@@ -173,7 +181,7 @@ const MentorLoginPage = () => {
           <div className="w-full max-w-md mx-auto">
             <div className="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/50 overflow-hidden">
               {/* Header */}
-              <div className="bg-gradient-to-r from-purple-800 to-indigo-900 px-8 py-6 text-center">
+              <div className="bg-gradient-to-r from-sky-800 to-indigo-900 px-8 py-6 text-center">
                 <div className="inline-flex items-center justify-center w-14 h-14 bg-white/20 rounded-full mb-3 backdrop-blur-sm">
                   <LogIn className="w-7 h-7 text-white" />
                 </div>
@@ -285,7 +293,7 @@ const MentorLoginPage = () => {
                     className={`w-full py-4 px-6 rounded-xl font-semibold text-white transition-all duration-300 flex items-center justify-center gap-3 shadow-lg ${
                       loading || !nama.trim() || !password.trim()
                         ? "bg-gray-400 cursor-not-allowed shadow-none"
-                        : "bg-gradient-to-r from-purple-700 to-indigo-800 hover:from-purple-800 hover:to-indigo-900 hover:shadow-xl hover:scale-[1.02] active:scale-[0.98]"
+                        : "bg-gradient-to-r from-sky-700 to-indigo-800 hover:from-sky-800 hover:to-indigo-900 hover:shadow-xl hover:scale-[1.02] active:scale-[0.98]"
                     }`}
                   >
                     {loading ? (
@@ -309,7 +317,7 @@ const MentorLoginPage = () => {
                     <button
                       type="button"
                       onClick={() => navigate("/pendaftaran")}
-                      className="text-purple-600 hover:text-purple-700 font-semibold hover:underline"
+                      className="text-sky-600 hover:text-sky-700 font-semibold hover:underline"
                     >
                       Klik di sini
                     </button>
@@ -319,7 +327,7 @@ const MentorLoginPage = () => {
                     <button
                       type="button"
                       onClick={() => navigate("/absen")}
-                      className="text-purple-600 hover:text-purple-700 font-semibold hover:underline"
+                      className="text-sky-600 hover:text-sky-700 font-semibold hover:underline"
                     >
                       Login Absen di sini
                     </button>
@@ -329,7 +337,7 @@ const MentorLoginPage = () => {
                     <button
                       type="button"
                       onClick={() => navigate("/admin_pendaftaran")}
-                      className="text-purple-600 hover:text-purple-700 font-semibold hover:underline"
+                      className="text-sky-600 hover:text-sky-700 font-semibold hover:underline"
                     >
                       Login di sini
                     </button>

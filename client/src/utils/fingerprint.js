@@ -46,6 +46,35 @@ export const initFingerprint = async () => {
   return Promise.resolve();
 };
 
+// Format baru: device_<fingerprint>_<16 hex>. Fingerprint saja tidak cukup
+// karena dua komputer berspesifikasi sama menghasilkan hash yang identik,
+// sehingga device ID harus diberi suffix acak agar unik per perangkat.
+const DEVICE_ID_FORMAT = /^device_[a-z0-9]+_[0-9a-f]{16}$/;
+
+const generateRandomSuffix = () => {
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+};
+
+/*
+ * FUNCTION: resolveDeviceId (Internal)
+ * ─────────────────────────────────────────────────────────────────────────
+ * Mengembalikan device ID yang tersimpan bila sudah berformat baru. ID lama
+ * (fingerprint tanpa suffix) dianggap tidak valid dan di-regenerate, supaya
+ * tidak ada lagi tabrakan ID antar komputer.
+ */
+const resolveDeviceId = () => {
+  const stored = localStorage.getItem("deviceId");
+  if (stored && DEVICE_ID_FORMAT.test(stored)) {
+    return stored;
+  }
+
+  const deviceId = `device_${generateDeviceFingerprint()}_${generateRandomSuffix()}`;
+  localStorage.setItem("deviceId", deviceId);
+  return deviceId;
+};
+
 /*
  * FUNCTION: getDeviceId (Async)
  * ─────────────────────────────────────────────────────────────────────────
@@ -58,22 +87,10 @@ export const initFingerprint = async () => {
  * 4. Simpan ke localStorage untuk digunakan selanjutnya
  * 5. Return device ID
  *
- * RETURN: Promise<string> - Device ID dengan format "device_[hash]"
+ * RETURN: Promise<string> - Device ID dengan format "device_[fingerprint]_[acak]"
  */
 export const getDeviceId = async () => {
-  // Cek localStorage apakah device ID sudah pernah dibuat
-  let stored = localStorage.getItem("deviceId");
-  if (stored) {
-    return stored; // Gunakan ID yang sudah ada
-  }
-
-  // Generate ID baru jika belum ada
-  const fingerprint = generateDeviceFingerprint();
-  const deviceId = `device_${fingerprint}`; // Format: device_abc123...
-
-  // Simpan ke localStorage agar tidak perlu generate lagi
-  localStorage.setItem("deviceId", deviceId);
-  return deviceId;
+  return resolveDeviceId();
 };
 
 /*
@@ -94,26 +111,17 @@ export const getDeviceId = async () => {
  * RETURN: string - Device ID
  */
 export const getDeviceIdSync = () => {
-  // Cek localStorage
-  let stored = localStorage.getItem("deviceId");
+  const stored = localStorage.getItem("deviceId");
+  const deviceId = resolveDeviceId();
 
-  if (!stored) {
-    // DEVICE BARU: Generate fingerprint dan simpan
-    const fingerprint = generateDeviceFingerprint();
-    stored = `device_${fingerprint}`;
-    localStorage.setItem("deviceId", stored);
-
-    console.log("📱 New device ID generated:", stored);
-    console.log("💡 Device ini akan terikat permanen ke akun yang login");
+  if (stored === deviceId) {
+    console.log("📱 Existing device ID loaded:", deviceId);
   } else {
-    // DEVICE SUDAH ADA: Gunakan yang tersimpan
-    console.log("📱 Existing device ID loaded:", stored);
-    console.log(
-      "⚠️  Device sudah tersimpan - jika terikat ke user lain, login akan ditolak",
-    );
+    console.log("📱 New device ID generated:", deviceId);
+    console.log("💡 Device ini akan terikat permanen ke akun yang login");
   }
 
-  return stored;
+  return deviceId;
 };
 
 /*

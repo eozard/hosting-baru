@@ -66,6 +66,14 @@ const LoginPage = () => {
           return;
         }
 
+        // Hapus sesi portal lain supaya tidak tertukar akun
+        [
+          "adminPendaftaranToken",
+          "adminPendaftaranUser",
+          "admin_pendaftaran_token",
+          "admin_pendaftaran_user",
+        ].forEach((key) => localStorage.removeItem(key));
+
         setSuccess("Login berhasil! Mengalihkan...");
 
         // Save token and user
@@ -98,11 +106,11 @@ const LoginPage = () => {
   return (
     <div className="min-h-screen flex items-center justify-center relative overflow-hidden">
       {/* Background with gradient and pattern */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-indigo-700 to-purple-800">
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-indigo-700 to-sky-800">
         {/* Animated background shapes */}
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute -top-40 -right-40 w-96 h-96 bg-white/10 rounded-full blur-3xl animate-pulse" />
-          <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-pulse delay-1000" />
+          <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-sky-500/20 rounded-full blur-3xl animate-pulse delay-1000" />
           <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-500/10 rounded-full blur-3xl" />
         </div>
 
@@ -159,7 +167,7 @@ const LoginPage = () => {
               </div>
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center">
-                  <Shield className="w-5 h-5 text-purple-400" />
+                  <Shield className="w-5 h-5 text-sky-400" />
                 </div>
                 <div>
                   <p className="text-2xl font-bold">100%</p>

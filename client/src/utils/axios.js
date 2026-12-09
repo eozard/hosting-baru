@@ -17,6 +17,8 @@ const PUBLIC_ENDPOINTS = [
   "/login",
   "/check-ip",
   "/pendaftaran",
+  "/pendaftaran/verify-email",
+  "/pendaftaran/resend-code",
   "/admin-pendaftaran/login",
   "/admin-pendaftaran/list",
   "/admin-pendaftaran/seed",

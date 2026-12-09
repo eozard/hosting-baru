@@ -43,7 +43,19 @@ const isLikelyPdf = (url) => {
   return u.includes(".pdf") || u.includes("application/pdf") || u.includes("pdf");
 };
 
-const PendaftarDetailModal = ({ open, item, onClose }) => {
+const PendaftarDetailModal = ({
+  open,
+  item,
+  onClose,
+  onSendAcceptance,
+  onSaveTanggalMasuk,
+}) => {
+  const [tanggalMasuk, setTanggalMasuk] = useState("");
+
+  useEffect(() => {
+    if (open) setTanggalMasuk(item?.tanggal_masuk || "");
+  }, [open, item?.id, item?.tanggal_masuk]);
+
   if (!open) return null;
 
   const attachments = useMemo(() => pickAttachments(item), [item]);
@@ -143,6 +155,84 @@ const PendaftarDetailModal = ({ open, item, onClose }) => {
                 </div>
               )}
             </div>
+          </div>
+
+          <div className="rounded-2xl border border-gray-200 bg-white p-4">
+            <div className="flex items-center gap-2">
+              <Mail className="h-4 w-4 text-indigo-600" />
+              <p className="text-sm font-bold text-gray-900">Verifikasi & Kelulusan</p>
+            </div>
+            <div className="mt-4 grid gap-3 text-sm md:grid-cols-2">
+              <div className="rounded-2xl bg-gray-50 px-4 py-3">
+                <p className="text-xs font-medium text-gray-500">Status email</p>
+                <p className="mt-1 font-semibold text-gray-900">
+                  {item?.verified_at ? "✅ Terverifikasi" : "⏳ Belum verifikasi"}
+                </p>
+              </div>
+              <div className="rounded-2xl bg-gray-50 px-4 py-3">
+                <p className="text-xs font-medium text-gray-500">Password pendaftar</p>
+                <p className="mt-1 font-semibold text-gray-900">
+                  {item?.has_password ? "Sudah dibuat sendiri" : "Belum ada"}
+                </p>
+              </div>
+            </div>
+            {item?.dev_verification_code && (
+              <div className="mt-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+                <p className="font-semibold">Mode uji — email belum dikonfigurasi</p>
+                <p className="mt-1 leading-relaxed">
+                  Kode verifikasi pendaftar:{" "}
+                  <strong className="font-mono text-lg tracking-widest">
+                    {item.dev_verification_code}
+                  </strong>
+                  <br />
+                  Berikan kode ini manual ke pendaftar agar bisa verifikasi.
+                </p>
+              </div>
+            )}
+
+            <div className="mt-4 flex flex-wrap items-end gap-3">
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-gray-700">
+                  Tanggal masuk
+                </label>
+                <input
+                  type="date"
+                  value={tanggalMasuk}
+                  onChange={(e) => setTanggalMasuk(e.target.value)}
+                  disabled={!item?.assigned_divisi}
+                  className="rounded-xl border border-gray-300 px-3 py-2 text-sm text-gray-900 outline-none focus:border-indigo-500 disabled:opacity-50"
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => onSaveTanggalMasuk?.(item, tanggalMasuk)}
+                disabled={!item?.assigned_divisi}
+                className="rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-50"
+              >
+                Simpan Tanggal
+              </button>
+              <button
+                type="button"
+                onClick={() => onSendAcceptance?.(item)}
+                disabled={!item?.assigned_divisi}
+                className="rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-50"
+              >
+                {item?.acceptance_sent_at
+                  ? "Kirim Ulang Acceptance Letter"
+                  : "Kirim Acceptance Letter"}
+              </button>
+            </div>
+            {!item?.assigned_divisi && (
+              <p className="mt-2 text-xs text-gray-500">
+                Tentukan divisi terlebih dahulu untuk mengirim surat penerimaan.
+              </p>
+            )}
+            {item?.acceptance_sent_at && (
+              <p className="mt-2 text-xs font-medium text-emerald-700">
+                Surat terkirim pada{" "}
+                {new Date(item.acceptance_sent_at).toLocaleString("id-ID")}
+              </p>
+            )}
           </div>
 
           <div className="rounded-2xl border border-gray-200 bg-white p-4">

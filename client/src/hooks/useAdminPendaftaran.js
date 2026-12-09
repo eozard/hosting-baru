@@ -296,7 +296,10 @@ export const useAdminPendaftaran = () => {
         });
 
         if (res.data.success) {
-          pushToast({ type: "success", message: "Divisi berhasil diupdate" });
+          pushToast({
+            type: "success",
+            message: res.data.message || "Divisi berhasil diupdate",
+          });
           setEditingId(null);
           setEditDivisi("");
           fetchPendaftar();
@@ -307,6 +310,52 @@ export const useAdminPendaftaran = () => {
       }
     },
     [api, editDivisi, pendaftar, admin, pushToast, fetchPendaftar]
+  );
+
+  const handleSendAcceptance = useCallback(
+    async (item) => {
+      if (!item?.id) return;
+      try {
+        const res = await api.post(`/pendaftaran/${item.id}/acceptance-letter`);
+        pushToast({
+          type: res.data.success ? "success" : "error",
+          message: res.data.message,
+        });
+        if (res.data.success) fetchPendaftar();
+      } catch (err) {
+        pushToast({
+          type: "error",
+          message: err.response?.data?.message || "Gagal mengirim acceptance letter",
+        });
+      }
+    },
+    [api, pushToast, fetchPendaftar]
+  );
+
+  const handleSaveTanggalMasuk = useCallback(
+    async (item, tanggal) => {
+      if (!item?.id || !item?.assigned_divisi) return;
+      try {
+        const res = await api.put(`/pendaftaran/${item.id}`, {
+          assigned_divisi: item.assigned_divisi,
+          admin_nama: admin?.nama || "admin",
+          tanggal_masuk: tanggal || null,
+        });
+        pushToast({
+          type: res.data.success ? "success" : "error",
+          message: res.data.success
+            ? "Tanggal masuk disimpan"
+            : res.data.message,
+        });
+        if (res.data.success) fetchPendaftar();
+      } catch (err) {
+        pushToast({
+          type: "error",
+          message: err.response?.data?.message || "Gagal menyimpan tanggal masuk",
+        });
+      }
+    },
+    [api, admin, pushToast, fetchPendaftar]
   );
 
   const requestDeletePendaftar = useCallback((item) => {
@@ -485,6 +534,8 @@ export const useAdminPendaftaran = () => {
     editDivisi,
     setEditDivisi,
     handleSaveDivisi,
+    handleSendAcceptance,
+    handleSaveTanggalMasuk,
     requestDeletePendaftar,
     confirmState,
     setConfirmState,

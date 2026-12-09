@@ -362,6 +362,14 @@ export const createUser = async (req, res) => {
         message: "Nama, password, role, dan kelompok diperlukan",
       });
     }
+    // Nama/kelompok hanya huruf, angka, spasi, dan tanda baca tertentu
+    const teksAman = /^[\p{L}\p{N}\s.'\-]+$/u;
+    if (!teksAman.test(nama) || !teksAman.test(kelompok)) {
+      return res.status(400).json({
+        success: false,
+        message: "Nama dan kelompok hanya boleh huruf, angka, spasi, titik, koma, dan tanda hubung",
+      });
+    }
     console.log(`➕ Create user: ${nama} (${role})`);
 
     const [existing] = await conn.query(

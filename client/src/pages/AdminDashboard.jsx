@@ -281,11 +281,10 @@ const AdminDashboard = () => {
   };
 
   const handleLogout = () => {
-    // Clear semua data termasuk deviceId untuk unbind device
+    // deviceId dipertahankan agar device yang sama tidak dihitung baru saat login ulang
     localStorage.removeItem("token");
     localStorage.removeItem("user");
-    localStorage.removeItem("deviceId");
-    console.log("🔓 Logout: Device unbound, localStorage cleared");
+    console.log("🔓 Logout: sesi dihapus, device tetap dikenali");
     navigate("/absen");
   };
 
@@ -296,6 +295,15 @@ const AdminDashboard = () => {
         type: "warning",
         title: "Input belum lengkap",
         message: "Nama dan password harus diisi",
+      });
+      return;
+    }
+    const teksAman = /^[\p{L}\p{N}\s.'\-]+$/u;
+    if (!teksAman.test(newUser.nama) || !teksAman.test(newUser.kelompok || "")) {
+      pushToast({
+        type: "warning",
+        title: "Simbol tidak diperbolehkan",
+        message: "Nama dan kelompok hanya boleh huruf, angka, spasi, titik, koma, dan tanda hubung",
       });
       return;
     }
@@ -762,7 +770,7 @@ const AdminDashboard = () => {
   }
 
   return (
-    <div className="min-h-screen overflow-hidden text-slate-100">
+    <div className="min-h-screen text-slate-100">
       <ToastStack toasts={toasts} onDismiss={dismissToast} />
       <ConfirmDialog
         open={!!confirmState}
@@ -779,14 +787,14 @@ const AdminDashboard = () => {
         }}
       />
       
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-indigo-700 to-purple-800" />
-      <div className="absolute inset-0 overflow-hidden">
+      <div className="fixed inset-0 bg-gradient-to-br from-blue-700 via-blue-800 to-indigo-900" />
+      <div className="fixed inset-0 overflow-hidden">
         <div className="absolute -top-40 -right-40 h-96 w-96 rounded-full bg-white/10 blur-3xl" />
-        <div className="absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-purple-500/20 blur-3xl" />
+        <div className="absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-cyan-400/20 blur-3xl" />
         <div className="absolute left-1/2 top-1/2 h-[800px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-500/10 blur-3xl" />
       </div>
       <div
-        className="absolute inset-0 opacity-20"
+        className="fixed inset-0 opacity-20"
         style={{
           backgroundImage:
             'url("data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")',
@@ -839,7 +847,7 @@ const AdminDashboard = () => {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-white/15 bg-white/10 p-4 shadow-2xl backdrop-blur-xl max-h-[calc(100vh-6rem)] overflow-y-auto custom-scrollbar">
+            <div className="rounded-3xl border border-white/15 bg-white/10 p-4 shadow-2xl backdrop-blur-xl">
         {/* Stats Tab */}
         {activeTab === "stats" && stats && (
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
@@ -997,8 +1005,8 @@ const AdminDashboard = () => {
                       key={item.id}
                       className={`p-4 border rounded-lg ${
                         item.status === "submitted"
-                          ? "border-green-200 bg-green-50/30"
-                          : "border-yellow-200 bg-yellow-50/30"
+                          ? "border-green-400/40 bg-green-500/15"
+                          : "border-yellow-400/40 bg-yellow-500/15"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-3 mb-2">
@@ -1038,7 +1046,7 @@ const AdminDashboard = () => {
                           {item.status === "submitted" && (
                             <button
                               onClick={() => handleResetLogbook(item)}
-                              className="text-xs text-blue-600 hover:text-blue-800 px-2 py-1 border border-blue-200 rounded"
+                              className="rounded border border-sky-400/40 px-2 py-1 text-xs text-sky-300 hover:text-sky-100"
                               title="Buka kembali untuk diedit"
                             >
                               Reset ke Draft
@@ -1046,7 +1054,7 @@ const AdminDashboard = () => {
                           )}
                           <button
                             onClick={() => handleDeleteLogbookAdmin(item)}
-                            className="text-xs text-red-600 hover:text-red-800 px-2 py-1 border border-red-200 rounded flex items-center justify-center gap-1"
+                            className="text-xs text-red-300 hover:text-red-100 px-2 py-1 border border-red-200 rounded flex items-center justify-center gap-1"
                           >
                             <Trash2 className="w-3 h-3" />
                             Hapus
@@ -1131,7 +1139,7 @@ const AdminDashboard = () => {
                               onClick={() =>
                                 handleDeleteDevice(device.device_id)
                               }
-                              className="text-red-600 hover:text-red-800 flex items-center"
+                              className="text-red-300 hover:text-red-100 flex items-center"
                             >
                               <Trash2 className="w-4 h-4 mr-1" /> Hapus
                             </button>
@@ -1478,7 +1486,7 @@ const AdminDashboard = () => {
                             ) : (
                               <button
                                 onClick={() => handleDeleteUser(user)}
-                                className="text-red-600 hover:text-red-800 text-sm font-medium flex items-center"
+                                className="text-red-300 hover:text-red-100 text-sm font-medium flex items-center"
                                 title="Hapus user"
                               >
                                 <Trash2 className="w-4 h-4 mr-1" /> Hapus
@@ -1847,7 +1855,7 @@ const AdminDashboard = () => {
                                       onClick={() =>
                                         handleUpdateIzin(item.id, "rejected")
                                       }
-                                      className="text-red-600 hover:text-red-800 text-sm font-medium flex items-center"
+                                      className="text-red-300 hover:text-red-100 text-sm font-medium flex items-center"
                                       title="Tolak"
                                     >
                                       <XCircle className="w-4 h-4 mr-1" />
@@ -1897,7 +1905,7 @@ const AdminDashboard = () => {
           <div className="space-y-6">
             <div className="rounded-2xl border border-white/15 bg-white/10 p-4 shadow-sm backdrop-blur-md">
               <h2 className="text-xl font-bold mb-4 flex items-center">
-                <Calendar className="w-6 h-6 mr-2 text-red-600" />
+                <Calendar className="mr-2 h-6 w-6 text-red-300" />
                 Tambah Tanggal Merah
               </h2>
               <form onSubmit={handleAddHoliday} className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -1949,7 +1957,7 @@ const AdminDashboard = () => {
                     {holidays.length > 0 ? (
                       holidays.map((holiday) => (
                         <tr key={holiday.id} className="hover:bg-white/5">
-                          <td className="px-6 py-4 text-sm text-red-600 font-medium">
+                          <td className="px-6 py-4 text-sm font-medium text-red-300">
                             {new Date(holiday.tanggal).toLocaleDateString("id-ID", {
                               weekday: "long",
                               year: "numeric",
@@ -1961,7 +1969,7 @@ const AdminDashboard = () => {
                           <td className="px-6 py-4">
                             <button
                               onClick={() => handleDeleteHoliday(holiday)}
-                              className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                              className="rounded-lg p-2 text-red-300 transition-colors hover:bg-red-500/20 hover:text-red-100"
                               title="Hapus"
                             >
                               <Trash2 className="w-4 h-4" />

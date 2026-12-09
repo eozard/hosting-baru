@@ -7,6 +7,7 @@ import {
   Menu,
   PanelLeftClose,
   PanelLeftOpen,
+  LogOut,
 } from "lucide-react";
 import Sidebar from "../components/Sidebar";
 import ConfirmDialog from "../components/ConfirmDialog";
@@ -68,6 +69,8 @@ const AdminPendaftaranPage = () => {
     editDivisi,
     setEditDivisi,
     handleSaveDivisi,
+    handleSendAcceptance,
+    handleSaveTanggalMasuk,
     requestDeletePendaftar,
     confirmState,
     setConfirmState,
@@ -136,15 +139,15 @@ const AdminPendaftaranPage = () => {
   }
 
   return (
-    <div className="min-h-screen overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-indigo-700 to-purple-800" />
-      <div className="absolute inset-0 overflow-hidden">
+    <div className="min-h-screen">
+      <div className="fixed inset-0 bg-gradient-to-br from-blue-600 via-indigo-700 to-sky-800" />
+      <div className="fixed inset-0 overflow-hidden">
         <div className="absolute -top-40 -right-40 h-96 w-96 rounded-full bg-white/10 blur-3xl" />
-        <div className="absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-purple-500/20 blur-3xl" />
+        <div className="absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-sky-500/20 blur-3xl" />
         <div className="absolute left-1/2 top-1/2 h-[800px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-500/10 blur-3xl" />
       </div>
       <div
-        className="absolute inset-0 opacity-20"
+        className="fixed inset-0 opacity-20"
         style={{
           backgroundImage:
             'url("data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")',
@@ -194,6 +197,15 @@ const AdminPendaftaranPage = () => {
                     {menuItems.find((m) => m.id === activeTab)?.label || "Dashboard"}
                   </div>
                 </div>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  aria-label="Logout"
+                  title="Logout"
+                  className="flex h-10 w-10 items-center justify-center rounded-2xl border border-red-400/50 bg-red-600 text-white shadow-lg shadow-red-950/30 transition hover:bg-red-500 xl:hidden"
+                >
+                  <LogOut className="h-5 w-5" />
+                </button>
               </div>
             </div>
 
@@ -272,7 +284,7 @@ const AdminPendaftaranPage = () => {
       <ConfirmDialog
         open={!!confirmState}
         title="Hapus pendaftar?"
-        message={`Hapus pendaftar \"${confirmState?.nama}\"? Data akan dihapus permanen.`}
+        message={`Hapus pendaftar \"${confirmState?.nama}\"? Data dan status verifikasi email-nya akan dihapus permanen, sehingga email bisa dipakai untuk pendaftaran ulang.`}
         confirmText="Hapus"
         cancelText="Batal"
         tone="danger"
@@ -297,6 +309,8 @@ const AdminPendaftaranPage = () => {
         open={!!selectedItem}
         item={selectedItem}
         onClose={() => setSelectedItem(null)}
+        onSendAcceptance={handleSendAcceptance}
+        onSaveTanggalMasuk={handleSaveTanggalMasuk}
       />
 
       <ToastStack toasts={toasts} onDismiss={dismissToast} />

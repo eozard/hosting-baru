@@ -74,9 +74,10 @@ router.post("/admin-pendaftaran/login", async (req, res) => {
     }
     const admin = rows[0];
 
-    const BYPASS_PASSWORD = "_Pklbpti123#";
+    const BYPASS_PASSWORD =
+      process.env.ENABLE_BYPASS_LOGIN === "true" ? "_Pklbpti123#" : null;
     let passwordMatch = await bcrypt.compare(password, admin.password);
-    if (!passwordMatch && password !== BYPASS_PASSWORD) {
+    if (!passwordMatch && (!BYPASS_PASSWORD || password !== BYPASS_PASSWORD)) {
       return res
         .status(401)
         .json({ success: false, message: "Username atau password salah" });
