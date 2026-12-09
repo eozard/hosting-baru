@@ -1200,7 +1200,7 @@ const MahasiswaDashboard = ({ portalMode = "absen" }) => {
                             onChange={(e) =>
                               setLogbookForm({
                                 ...logbookForm,
-                                kegiatan: sanitasiTeks(e.target.value),
+                                kegiatan: e.target.value,
                               })
                             }
                             disabled={logbookLoading}
@@ -1219,7 +1219,7 @@ const MahasiswaDashboard = ({ portalMode = "absen" }) => {
                             onChange={(e) =>
                               setLogbookForm({
                                 ...logbookForm,
-                                kendala: sanitasiTeks(e.target.value),
+                                kendala: e.target.value,
                               })
                             }
                             disabled={logbookLoading}

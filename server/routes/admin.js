@@ -471,7 +471,7 @@ export const getAllIzin = async (req, res) => {
   try {
     console.log("📋 Get all izin requests");
     const [rows] = await conn.query(
-      `SELECT id, nama, kelompok, tanggal, sesi, keterangan, bukti_url,
+      `SELECT id, nama, kelompok, tanggal, sesi, jam_masuk, keterangan, bukti_url,
               status_approval, approved_by, approved_at, created_at
        FROM attendances WHERE status = 'izin'
        ORDER BY tanggal DESC`,
