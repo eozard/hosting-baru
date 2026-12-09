@@ -23,7 +23,7 @@ const DashboardView = ({
             <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
               Kelola antrean pendaftar secara bertahap
             </h1>
-            <p className="max-w-2xl text-sm leading-6 text-blue-50/80">
+            <p className="max-w-2xl text-sm leading-6 text-white/80">
               Pantau antrean prioritas, cek berkas, lalu tetapkan divisi dari satu
               dashboard.
             </p>
@@ -31,7 +31,7 @@ const DashboardView = ({
 
           <div className="grid gap-2 sm:grid-cols-2">
             <div className="rounded-2xl border border-white/15 bg-white/10 p-3.5 text-white">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-blue-100/70">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-teal-100/70">
                 Admin aktif
               </p>
               <div className="mt-3 flex items-center gap-3">
@@ -42,7 +42,7 @@ const DashboardView = ({
                   <p className="truncate text-sm font-semibold text-white">
                     {admin?.nama || "Admin"}
                   </p>
-                  <p className="truncate text-xs text-blue-100/75">
+                  <p className="truncate text-xs text-teal-100">
                     @{admin?.username || "admin"}
                   </p>
                 </div>
@@ -50,7 +50,7 @@ const DashboardView = ({
             </div>
 
             <div className="rounded-2xl border border-white/15 bg-white/10 p-3.5 text-white">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-blue-100/70">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-teal-100/70">
                 Aksi cepat
               </p>
               <div className="mt-3 flex flex-col gap-2">
@@ -79,10 +79,10 @@ const DashboardView = ({
       </section>
 
       <section className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
-        <StatsCard title="Total pendaftar" value={totalPendaftar} icon="users" color="blue" />
+        <StatsCard title="Total pendaftar" value={totalPendaftar} icon="users" color="teal" />
         <StatsCard title="Prioritas (30 awal)" value={priorityCount} icon="check" color="emerald" />
-        <StatsCard title="Belum di-assign" value={unassignedCount} icon="clock" color="amber" />
-        <StatsCard title="Tambahan" value={excessCount} icon="clock" color="amber" />
+        <StatsCard title="Belum di-assign" value={unassignedCount} icon="clock" color="teal" />
+        <StatsCard title="Tambahan" value={excessCount} icon="clock" color="teal" />
       </section>
 
       <section className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -95,7 +95,7 @@ const DashboardView = ({
         </div>
         <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
           <p className="text-sm font-semibold text-gray-900">Belum di-assign</p>
-          <p className="mt-1 text-3xl font-bold tracking-tight text-amber-600">
+          <p className="mt-1 text-3xl font-bold tracking-tight text-teal-600">
             {unassignedCount}
           </p>
           <p className="mt-1 text-xs text-gray-500">Perlu dipilihkan divisi</p>

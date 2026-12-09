@@ -14,14 +14,14 @@ const LoginForm = ({
   onSeedAdmin,
 }) => {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-600 via-indigo-700 to-sky-800 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#113e5b] via-[#103a56] to-[#0c324a] p-4">
       <div className="w-full max-w-md">
         <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
-          <div className="bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-4 text-center">
-            <div className="inline-flex items-center justify-center w-12 h-12 bg-white/20 rounded-full mb-2">
-              <Lock className="w-6 h-6 text-white" />
+          <div className="bg-gradient-to-r from-teal-400 to-emerald-400 px-6 py-4 text-center text-[#113e5b]">
+            <div className="inline-flex items-center justify-center w-12 h-12 bg-white/30 rounded-full mb-2">
+              <Lock className="w-6 h-6 text-[#113e5b]" />
             </div>
-            <h1 className="text-xl font-bold text-white">Admin Pendaftaran</h1>
+            <h1 className="text-xl font-bold text-[#113e5b]">Admin Pendaftaran</h1>
           </div>
 
           <div className="p-6">
@@ -43,7 +43,7 @@ const LoginForm = ({
                   </div>
                   <input
                     type="text"
-                    className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-400 focus:border-teal-400"
                     placeholder="Masukkan username"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
@@ -62,7 +62,7 @@ const LoginForm = ({
                   </div>
                   <input
                     type="password"
-                    className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-400 focus:border-teal-400"
                     placeholder="Masukkan password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -73,10 +73,10 @@ const LoginForm = ({
 
               <button
                 type="submit"
-                className={`w-full py-2.5 rounded-lg font-semibold text-white transition-all flex items-center justify-center gap-2 ${
+                className={`w-full py-2.5 rounded-lg font-semibold text-[#113e5b] transition-all flex items-center justify-center gap-2 ${
                   loading || !username.trim() || !password.trim()
                     ? "bg-gray-400 cursor-not-allowed"
-                    : "bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700"
+                    : "bg-gradient-to-r from-teal-400 to-emerald-400 hover:from-teal-300 hover:to-emerald-300"
                 }`}
                 disabled={loading || !username.trim() || !password.trim()}
               >
@@ -94,7 +94,7 @@ const LoginForm = ({
             <div className="mt-4 text-center">
               <button
                 onClick={onBack}
-                className="text-sm text-blue-600 hover:text-blue-700"
+                className="text-sm text-teal-700 hover:text-teal-800"
               >
                 ← Kembali ke Halaman Utama
               </button>
@@ -102,8 +102,8 @@ const LoginForm = ({
 
             {showSeedButton && (
               <div className="mt-4 pt-4 border-t">
-                <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 mb-3">
-                  <p className="text-sm text-amber-800">
+                <div className="bg-teal-50 border border-teal-200 rounded-lg p-3 mb-3">
+                  <p className="text-sm text-teal-800">
                     Belum ada akun admin. Klik tombol di bawah untuk membuat admin default.
                   </p>
                 </div>
@@ -111,7 +111,7 @@ const LoginForm = ({
                   type="button"
                   onClick={onSeedAdmin}
                   disabled={seeding}
-                  className="w-full py-2 px-4 bg-white border-2 border-indigo-600 text-indigo-600 hover:bg-indigo-50 rounded-lg font-medium transition-all flex items-center justify-center gap-2"
+                  className="w-full py-2 px-4 bg-white border-2 border-teal-500 text-teal-700 hover:bg-teal-50 rounded-lg font-medium transition-all flex items-center justify-center gap-2"
                 >
                   {seeding ? (
                     <Loader2 className="w-4 h-4 animate-spin" />

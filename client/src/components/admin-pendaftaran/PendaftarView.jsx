@@ -42,7 +42,7 @@ const PendaftarView = ({
             <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
               Daftar pendaftar
             </h1>
-            <p className="mt-1 max-w-2xl text-sm leading-6 text-blue-50/80">
+            <p className="mt-1 max-w-2xl text-sm leading-6 text-white/80">
               Cari dan saring data, lalu kelola pendaftar per 5 data dalam satu halaman.
             </p>
           </div>
@@ -117,7 +117,7 @@ const PendaftarView = ({
 
         {loading ? (
           <div className="flex flex-col items-center justify-center py-12">
-            <Loader2 className="mb-2 h-8 w-8 animate-spin text-indigo-600" />
+            <Loader2 className="mb-2 h-8 w-8 animate-spin text-teal-600" />
             <p className="text-sm text-gray-500">Memuat data...</p>
           </div>
         ) : filteredPriority.length === 0 ? (
@@ -158,15 +158,15 @@ const PendaftarView = ({
 
       {excess.length > 0 && (
         <section className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm">
-          <div className="flex items-center justify-between border-b border-gray-100 bg-gradient-to-r from-amber-50 to-white px-5 py-4">
+          <div className="flex items-center justify-between border-b border-gray-100 bg-gradient-to-r from-teal-50 to-white px-5 py-4">
             <div className="flex items-center gap-2">
-              <div className="h-5 w-1.5 rounded-full bg-amber-500" />
+              <div className="h-5 w-1.5 rounded-full bg-teal-500" />
               <h2 className="text-sm font-bold text-gray-900">List tambahan</h2>
               <span className="rounded bg-gray-200 px-2 py-0.5 text-xs font-medium text-gray-600">
                 {filteredExcess.length}
               </span>
             </div>
-            <span className="rounded-full bg-white px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-amber-700 shadow-sm">
+            <span className="rounded-full bg-white px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-teal-700 shadow-sm">
               setelah 30
             </span>
           </div>

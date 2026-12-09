@@ -24,7 +24,7 @@ const AdminManagementView = ({
             <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
               Kelola akun admin pendaftaran
             </h1>
-            <p className="max-w-2xl text-sm leading-6 text-blue-50/80">
+            <p className="max-w-2xl text-sm leading-6 text-white/80">
               Tambahkan admin baru untuk membantu mengelola pendaftaran. Hindari membagikan password melalui chat.
             </p>
           </div>
@@ -41,9 +41,9 @@ const AdminManagementView = ({
       </section>
 
       <section className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm">
-        <div className="border-b border-gray-100 bg-gradient-to-r from-indigo-50 to-white px-5 py-4">
+        <div className="border-b border-gray-100 bg-gradient-to-r from-teal-50 to-white px-5 py-4">
           <div className="flex items-center gap-2">
-            <Shield className="h-4 w-4 text-indigo-600" />
+            <Shield className="h-4 w-4 text-teal-600" />
             <h2 className="text-sm font-bold text-gray-900">Daftar admin</h2>
           </div>
           <p className="mt-1 text-xs text-gray-500">
@@ -53,7 +53,7 @@ const AdminManagementView = ({
 
         {adminLoading ? (
           <div className="flex flex-col items-center justify-center py-12">
-            <Loader2 className="mb-2 h-8 w-8 animate-spin text-indigo-600" />
+            <Loader2 className="mb-2 h-8 w-8 animate-spin text-teal-600" />
             <p className="text-sm text-gray-500">Memuat daftar admin...</p>
           </div>
         ) : adminList.length === 0 ? (
@@ -68,7 +68,7 @@ const AdminManagementView = ({
               return (
                 <div key={a.id} className="flex items-center justify-between gap-4 px-5 py-4">
                   <div className="flex min-w-0 items-center gap-3">
-                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl bg-indigo-100 font-bold text-indigo-700">
+                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl bg-teal-100 font-bold text-teal-700">
                       {a.nama?.[0]?.toUpperCase() || "A"}
                     </div>
                     <div className="min-w-0">
@@ -77,7 +77,7 @@ const AdminManagementView = ({
                           {a.nama}
                         </p>
                         {isMe && (
-                          <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-indigo-700">
+                          <span className="rounded-full bg-teal-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-teal-700">
                             Anda
                           </span>
                         )}
@@ -112,7 +112,7 @@ const AdminManagementView = ({
           <div className="relative w-full max-w-md overflow-hidden rounded-3xl border border-white/20 bg-white/95 shadow-2xl">
             <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4">
               <div className="flex items-center gap-2">
-                <UserCog className="h-4 w-4 text-indigo-600" />
+                <UserCog className="h-4 w-4 text-teal-600" />
                 <h3 className="text-sm font-bold text-gray-900">Buat admin baru</h3>
               </div>
               <button
@@ -133,7 +133,7 @@ const AdminManagementView = ({
                   type="text"
                   value={newAdmin.nama}
                   onChange={(e) => setNewAdmin({ ...newAdmin, nama: e.target.value })}
-                  className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-900 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
+                  className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-900 outline-none transition focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10"
                   placeholder="Nama admin"
                   required
                   disabled={creatingAdmin}
@@ -150,7 +150,7 @@ const AdminManagementView = ({
                   onChange={(e) =>
                     setNewAdmin({ ...newAdmin, username: e.target.value })
                   }
-                  className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-900 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
+                  className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-900 outline-none transition focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10"
                   placeholder="username"
                   required
                   disabled={creatingAdmin}
@@ -167,7 +167,7 @@ const AdminManagementView = ({
                   onChange={(e) =>
                     setNewAdmin({ ...newAdmin, password: e.target.value })
                   }
-                  className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-900 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
+                  className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-900 outline-none transition focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10"
                   placeholder="Minimal 6 karakter"
                   required
                   minLength={6}
@@ -186,7 +186,7 @@ const AdminManagementView = ({
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 rounded-2xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-60"
+                  className="flex-1 rounded-2xl bg-teal-400 px-4 py-2.5 text-sm font-semibold text-[#113e5b] transition hover:bg-teal-300 disabled:opacity-60"
                   disabled={creatingAdmin}
                 >
                   {creatingAdmin ? (

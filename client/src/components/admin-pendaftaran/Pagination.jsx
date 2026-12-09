@@ -84,7 +84,7 @@ const Pagination = ({
             onClick={() => onPageChange(page)}
             className={`min-w-[28px] h-7 px-1.5 text-xs font-medium rounded transition-colors ${
               currentPage === page
-                ? "bg-indigo-600 text-white shadow-sm"
+                ? "bg-teal-500 text-white shadow-sm"
                 : "text-gray-600 hover:bg-gray-200"
             }`}
             aria-label={`Halaman ${page}`}

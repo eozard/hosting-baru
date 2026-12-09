@@ -40,7 +40,7 @@ const PendaftarCard = ({
         <div className="flex gap-2">
           <button
             onClick={() => onSave(item.id)}
-            className="flex-1 bg-indigo-600 text-white px-3 py-1.5 rounded text-sm font-medium hover:bg-indigo-700"
+            className="flex-1 bg-teal-400 text-[#113e5b] px-3 py-1.5 rounded text-sm font-medium hover:bg-teal-300"
           >
             Simpan
           </button>
@@ -61,7 +61,7 @@ const PendaftarCard = ({
         className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm flex-shrink-0 ${
           isPriority
             ? "bg-emerald-100 text-emerald-700"
-            : "bg-amber-100 text-amber-700"
+            : "bg-teal-100 text-teal-700"
         }`}
       >
         {index}
@@ -86,7 +86,7 @@ const PendaftarCard = ({
           )}
           <button
             onClick={() => onEdit(item)}
-            className="text-xs text-indigo-600 hover:text-indigo-700 hover:bg-indigo-50 px-2 py-0.5 rounded transition-colors"
+            className="text-xs text-teal-600 hover:text-teal-700 hover:bg-teal-50 px-2 py-0.5 rounded transition-colors"
           >
             {isAssigned ? "Ganti" : "Set Divisi"}
           </button>

@@ -802,13 +802,13 @@ const MahasiswaDashboard = ({ portalMode = "absen" }) => {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
+        <Loader2 className={`w-8 h-8 animate-spin ${portalMode === "mentor" ? "text-blue-600" : "text-teal-400"}`} />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen text-slate-100">
+    <div className={`min-h-screen text-slate-100 ${portalMode === "mentor" ? "portal-mentor" : "portal-absen"}`}>
       <ToastStack toasts={toasts} onDismiss={dismissToast} />
       <ConfirmDialog
         open={!!confirmState}
@@ -829,7 +829,7 @@ const MahasiswaDashboard = ({ portalMode = "absen" }) => {
       <div
         className={`fixed inset-0 ${portalMode === "mentor"
           ? "bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950"
-          : "bg-gradient-to-br from-blue-700 via-blue-800 to-indigo-900"
+          : "bg-gradient-to-br from-[#113e5b] via-[#103a56] to-[#0c324a]"
           }`}
       />
       <div className="fixed inset-0 overflow-hidden">
@@ -842,13 +842,13 @@ const MahasiswaDashboard = ({ portalMode = "absen" }) => {
         <div
           className={`absolute -bottom-40 -left-40 h-96 w-96 rounded-full blur-3xl ${portalMode === "mentor"
             ? "bg-blue-500/20 animate-pulse delay-1000"
-            : "bg-cyan-400/20"
+            : "bg-teal-400/15"
             }`}
         />
         <div
           className={`absolute left-1/2 top-1/2 h-[800px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl ${portalMode === "mentor"
             ? "bg-blue-400/15"
-            : "bg-blue-500/10"
+            : "bg-teal-500/5"
             }`}
         />
       </div>
@@ -880,7 +880,7 @@ const MahasiswaDashboard = ({ portalMode = "absen" }) => {
             onToggle={() => setSidebarCollapsed((prev) => !prev)}
             mobileOpen={mobileSidebarOpen}
             onCloseMobile={() => setMobileSidebarOpen(false)}
-            theme="blue"
+            theme={portalMode === "mentor" ? "blue" : "teal"}
           />
 
           <main className="min-w-0 flex-1 space-y-4">
@@ -912,10 +912,10 @@ const MahasiswaDashboard = ({ portalMode = "absen" }) => {
                 </div>
                 <div className="flex items-center gap-3">
                   <div className="flex items-center gap-2 px-3 py-1.5 bg-white/10 rounded-2xl border border-white/15">
-                    <Clock className="w-4 h-4 text-blue-300" />
+                    <Clock className={`w-4 h-4 ${portalMode === "mentor" ? "text-blue-300" : "text-teal-300"}`} />
                     <span className="text-sm font-mono text-white/90">{new Date().toLocaleTimeString("id-ID")}</span>
                   </div>
-                  <div className="flex items-center gap-2 px-3 py-1.5 bg-white/10 rounded-2xl border border-white/15">
+                  <div className={`${portalMode === "mentor" ? "flex" : "hidden sm:flex"} items-center gap-2 px-3 py-1.5 bg-white/10 rounded-2xl border border-white/15`}>
                     <Users className="w-4 h-4 text-green-300" />
                     <span className="text-sm capitalize text-white/90">{user?.kelompok}</span>
                   </div>
@@ -924,7 +924,7 @@ const MahasiswaDashboard = ({ portalMode = "absen" }) => {
                     onClick={handleLogout}
                     aria-label="Logout"
                     title="Logout"
-                    className="flex h-10 w-10 items-center justify-center rounded-2xl border border-red-400/50 bg-red-600 text-white shadow-lg shadow-red-950/30 transition hover:bg-red-500 xl:hidden"
+                    className={`flex h-10 w-10 items-center justify-center rounded-2xl border border-red-400/50 text-white transition xl:hidden ${portalMode === "mentor" ? "bg-red-600 shadow-lg shadow-red-950/30 hover:bg-red-500" : "bg-red-500/15 text-red-100 hover:bg-red-500/25"}`}
                   >
                     <LogOut className="h-5 w-5" />
                   </button>
@@ -943,11 +943,11 @@ const MahasiswaDashboard = ({ portalMode = "absen" }) => {
 
                     {/* Banner Hari Libur */}
                     {isHolidayToday && (
-                      <div className="mb-4 flex items-start gap-3 rounded-xl border border-orange-400/40 bg-orange-500/20 px-4 py-3 text-orange-200 backdrop-blur-sm">
+                      <div className={`mb-4 flex items-start gap-3 rounded-xl border px-4 py-3 backdrop-blur-sm ${portalMode === "mentor" ? "border-orange-400/40 bg-orange-500/20 text-orange-200" : "border-teal-400/40 bg-teal-500/15 text-teal-100"}`}>
                         <span className="mt-0.5 text-xl">🎉</span>
                         <div>
-                          <p className="font-semibold text-orange-100">Hari Ini Libur</p>
-                          <p className="text-sm text-orange-200/90">
+                          <p className={`font-semibold ${portalMode === "mentor" ? "text-orange-100" : "text-teal-50"}`}>Hari Ini Libur</p>
+                          <p className={`text-sm ${portalMode === "mentor" ? "text-orange-200/90" : "text-teal-100/90"}`}>
                             {todayHolidayInfo?.keterangan || "Hari Libur"} — Absensi tidak tersedia hari ini.
                           </p>
                         </div>
@@ -1026,7 +1026,7 @@ const MahasiswaDashboard = ({ portalMode = "absen" }) => {
                     {/* Tombol Izin */}
                     <button
                       onClick={() => setShowIzinModal(true)}
-                      className="mt-4 flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 py-3 font-semibold text-white shadow-lg shadow-blue-900/30 transition hover:from-sky-500 hover:to-blue-500"
+                      className={`mt-4 flex w-full items-center justify-center rounded-xl py-3 font-semibold shadow-lg transition ${portalMode === "mentor" ? "bg-gradient-to-r from-sky-600 to-blue-600 text-white shadow-blue-900/30 hover:from-sky-500 hover:to-blue-500" : "bg-gradient-to-r from-teal-400 to-emerald-400 text-[#113e5b] hover:from-teal-300 hover:to-emerald-300"}`}
                     >
                       <FileText className="w-5 h-5 mr-2" />
                       Ajukan Izin
@@ -1109,7 +1109,7 @@ const MahasiswaDashboard = ({ portalMode = "absen" }) => {
                   <div className="rounded-2xl border border-white/15 bg-white/10 p-4 shadow-sm backdrop-blur-md">
                     <div className="flex items-center justify-between mb-4">
                       <h2 className="text-xl font-bold flex items-center gap-2">
-                        <BookOpen className="w-5 h-5 text-blue-600" />
+                        <BookOpen className={`w-5 h-5 ${portalMode === "mentor" ? "text-blue-600" : "text-teal-300"}`} />
                         {editingLogbookId ? "Edit Logbook" : "Logbook Hari Ini"}
                       </h2>
                       {logbookToday && !editingLogbookId && (
@@ -1163,15 +1163,15 @@ const MahasiswaDashboard = ({ portalMode = "absen" }) => {
                       </div>
                     ) : (
                       <form onSubmit={handleSaveLogbook} className="space-y-4">
-                        <div className="flex flex-wrap items-center gap-3 rounded-lg border border-blue-400/40 bg-blue-500/15 p-3">
-                          <Calendar className="h-4 w-4 text-blue-300" />
-                          <label htmlFor="logbook-tanggal" className="text-sm text-blue-100">
+                        <div className={`flex flex-wrap items-center gap-3 rounded-lg border p-3 ${portalMode === "mentor" ? "border-blue-400/40 bg-blue-500/15" : "border-teal-400/40 bg-teal-500/15"}`}>
+                          <Calendar className={`h-4 w-4 ${portalMode === "mentor" ? "text-blue-300" : "text-teal-300"}`} />
+                          <label htmlFor="logbook-tanggal" className={`text-sm ${portalMode === "mentor" ? "text-blue-100" : "text-teal-100"}`}>
                             Tanggal logbook:
                           </label>
                           <input
                             id="logbook-tanggal"
                             type="date"
-                            className="rounded-lg border border-white/20 bg-black/30 px-3 py-1.5 text-sm text-white outline-none focus:border-sky-400 [color-scheme:dark]"
+                            className={`rounded-lg border border-white/20 bg-black/30 px-3 py-1.5 text-sm text-white outline-none [color-scheme:dark] ${portalMode === "mentor" ? "focus:border-sky-400" : "focus:border-teal-400"}`}
                             min={minLogbookDate()}
                             max={todayString()}
                             value={logbookTanggal}
@@ -1184,7 +1184,7 @@ const MahasiswaDashboard = ({ portalMode = "absen" }) => {
                               fetchLogbookToday(value);
                             }}
                           />
-                          <span className="text-xs text-blue-200/80">
+                          <span className={`text-xs ${portalMode === "mentor" ? "text-blue-200/80" : "text-teal-200/80"}`}>
                             Bisa pilih sampai 7 hari ke belakang
                           </span>
                         </div>
@@ -1306,7 +1306,9 @@ const MahasiswaDashboard = ({ portalMode = "absen" }) => {
                                     onClick={() => handleEditLogbook(item)}
                                     className={`p-1 ${(item.edit_count || 0) >= 2
                                       ? "text-white/30 cursor-not-allowed"
-                                      : "text-sky-300 hover:text-sky-100"
+                                      : portalMode === "mentor"
+                                        ? "text-sky-300 hover:text-sky-100"
+                                        : "text-teal-300 hover:text-teal-100"
                                       }`}
                                     title={
                                       (item.edit_count || 0) >= 2
@@ -1407,7 +1409,7 @@ const MahasiswaDashboard = ({ portalMode = "absen" }) => {
                                         : status === "rejected"
                                           ? "badge-red"
                                           : status === "cancelled"
-                                            ? "badge-blue"
+                                            ? "badge-teal"
                                             : "badge-yellow";
                                     const label =
                                       status === "approved"
@@ -2310,8 +2312,8 @@ const MahasiswaDashboard = ({ portalMode = "absen" }) => {
             </div>
 
             <form onSubmit={handleSubmitIzin} className="p-6">
-              <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-4">
-                <p className="text-sm text-blue-800">
+              <div className={`border rounded-lg p-3 mb-4 ${portalMode === "mentor" ? "bg-blue-50 border-blue-200" : "bg-teal-50 border-teal-200"}`}>
+                <p className={`text-sm ${portalMode === "mentor" ? "text-blue-800" : "text-teal-800"}`}>
                   📅 Izin untuk hari ini:{" "}
                   <strong>{new Date().toLocaleDateString("id-ID")}</strong>
                 </p>
@@ -2329,7 +2331,7 @@ const MahasiswaDashboard = ({ portalMode = "absen" }) => {
                   onChange={(e) =>
                     setIzinData({ ...izinData, jam: e.target.value })
                   }
-                  className="w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-2 text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className={`w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-2 text-gray-900 focus:outline-none focus:ring-2 ${portalMode === "mentor" ? "focus:border-blue-500 focus:ring-blue-500" : "focus:border-teal-500 focus:ring-teal-400"}`}
                 />
               </div>
 
@@ -2342,7 +2344,7 @@ const MahasiswaDashboard = ({ portalMode = "absen" }) => {
                   onChange={(e) =>
                     setIzinData({ ...izinData, keterangan: e.target.value })
                   }
-                  className="w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-2 text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className={`w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-2 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 ${portalMode === "mentor" ? "focus:border-blue-500 focus:ring-blue-500" : "focus:border-teal-500 focus:ring-teal-400"}`}
                   rows="4"
                   placeholder="Alasan izin (sakit, keperluan keluarga, dll.)"
                   required

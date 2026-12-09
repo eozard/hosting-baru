@@ -15,6 +15,7 @@ import {
   AlertCircle,
   CheckCircle,
   Info,
+  ArrowLeft,
 } from "lucide-react";
 import axiosInstance from "../utils/axios";
 import { getDeviceIdSync } from "../utils/fingerprint";
@@ -106,12 +107,12 @@ const LoginPage = () => {
   return (
     <div className="min-h-screen flex items-center justify-center relative overflow-hidden">
       {/* Background with gradient and pattern */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-indigo-700 to-sky-800">
+      <div className="absolute inset-0 bg-gradient-to-br from-[#113e5b] via-[#103a56] to-[#0c324a]">
         {/* Animated background shapes */}
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute -top-40 -right-40 w-96 h-96 bg-white/10 rounded-full blur-3xl animate-pulse" />
-          <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-sky-500/20 rounded-full blur-3xl animate-pulse delay-1000" />
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-500/10 rounded-full blur-3xl" />
+          <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-teal-400/15 rounded-full blur-3xl animate-pulse delay-1000" />
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-teal-500/5 rounded-full blur-3xl" />
         </div>
 
         {/* Grid pattern overlay */}
@@ -127,7 +128,7 @@ const LoginPage = () => {
       <div className="relative z-10 w-full max-w-6xl mx-auto px-4 py-8">
         <div className="grid lg:grid-cols-2 gap-8 items-center">
           {/* Left side - Info */}
-          <div className="hidden lg:block text-white space-y-6">
+          <div className="hidden lg:block text-white space-y-6 lg:[&>*:not(:last-child)]:-translate-y-3">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full border border-white/20">
               <Shield className="w-4 h-4 text-emerald-400" />
               <span className="text-sm font-medium">Sistem Absensi PKL</span>
@@ -135,7 +136,7 @@ const LoginPage = () => {
 
             <h1 className="text-5xl font-bold leading-tight">
               Selamat Datang di{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 to-emerald-400">
                 Sistem Absensi
               </span>
             </h1>
@@ -158,7 +159,7 @@ const LoginPage = () => {
               </div>
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center">
-                  <Clock className="w-5 h-5 text-cyan-400" />
+                  <Clock className="w-5 h-5 text-emerald-400" />
                 </div>
                 <div>
                   <p className="text-2xl font-bold">24/7</p>
@@ -167,12 +168,32 @@ const LoginPage = () => {
               </div>
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center">
-                  <Shield className="w-5 h-5 text-sky-400" />
+                  <Shield className="w-5 h-5 text-teal-400" />
                 </div>
                 <div>
                   <p className="text-2xl font-bold">100%</p>
                   <p className="text-xs text-white/60">Aman</p>
                 </div>
+              </div>
+            </div>
+
+            <div className="max-w-md rounded-2xl border border-white/15 bg-white/10 p-3.5 text-white shadow-2xl backdrop-blur-xl">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-teal-100">Akses cepat</p>
+              <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+                <button
+                  type="button"
+                  onClick={() => navigate("/pendaftaran")}
+                  className="inline-flex items-center justify-center rounded-2xl border border-teal-300/40 bg-teal-400 px-6 py-3 text-sm font-bold text-[#113e5b] shadow-lg transition hover:bg-teal-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-200"
+                >
+                  Daftar
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate("/admin_pendaftaran")}
+                  className="inline-flex items-center justify-center rounded-2xl border border-white/20 bg-white/5 px-6 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-200"
+                >
+                  Admin Pendaftaran
+                </button>
               </div>
             </div>
           </div>
@@ -181,12 +202,12 @@ const LoginPage = () => {
           <div className="w-full max-w-md mx-auto">
             <div className="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/50 overflow-hidden">
               {/* Header */}
-              <div className="bg-gradient-to-r from-blue-600 to-indigo-600 px-8 py-6 text-center">
-                <div className="inline-flex items-center justify-center w-14 h-14 bg-white/20 rounded-full mb-3 backdrop-blur-sm">
-                  <LogIn className="w-7 h-7 text-white" />
+              <div className="bg-gradient-to-r from-teal-400 to-emerald-400 px-8 py-6 text-center text-[#113e5b]">
+                <div className="inline-flex items-center justify-center w-14 h-14 bg-white/30 rounded-full mb-3 backdrop-blur-sm">
+                  <LogIn className="w-7 h-7 text-[#113e5b]" />
                 </div>
-                <h2 className="text-2xl font-bold text-white">Selamat Datang</h2>
-                <p className="text-white/80 text-sm mt-1">
+                <h2 className="text-2xl font-bold text-[#113e5b]">Selamat Datang</h2>
+                <p className="text-[#113e5b]/80 text-sm mt-1">
                   Silakan login untuk melanjutkan
                 </p>
               </div>
@@ -223,7 +244,7 @@ const LoginPage = () => {
                         type="text"
                         className={`w-full pl-12 pr-4 py-3.5 bg-gray-50 border-2 rounded-xl text-gray-900 placeholder-gray-400 transition-all duration-200 ease-in-out ${
                           focusedField === "nama"
-                            ? "border-blue-500 bg-white ring-4 ring-blue-500/10"
+                            ? "border-teal-500 bg-white ring-4 ring-teal-500/10"
                             : "border-gray-200 hover:border-gray-300"
                         }`}
                         placeholder="Masukkan nama Anda"
@@ -249,7 +270,7 @@ const LoginPage = () => {
                         type={showPassword ? "text" : "password"}
                         className={`w-full pl-12 pr-12 py-3.5 bg-gray-50 border-2 rounded-xl text-gray-900 placeholder-gray-400 transition-all duration-200 ease-in-out ${
                           focusedField === "password"
-                            ? "border-blue-500 bg-white ring-4 ring-blue-500/10"
+                            ? "border-teal-500 bg-white ring-4 ring-teal-500/10"
                             : "border-gray-200 hover:border-gray-300"
                         }`}
                         placeholder="Masukkan kata sandi"
@@ -275,9 +296,9 @@ const LoginPage = () => {
                   </div>
 
                   {/* Info Box */}
-                  <div className="flex items-start gap-3 p-4 bg-blue-50 border border-blue-200 rounded-xl">
-                    <Info className="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" />
-                    <div className="text-sm text-blue-700">
+                  <div className="flex items-start gap-3 p-4 bg-teal-50 border border-teal-200 rounded-xl">
+                    <Info className="w-5 h-5 text-teal-600 flex-shrink-0 mt-0.5" />
+                    <div className="text-sm text-teal-800">
                       <p className="font-medium">Butuh bantuan?</p>
                       <p className="mt-1">
                         Hubungi admin atau gunakan password bypass untuk akses
@@ -290,10 +311,10 @@ const LoginPage = () => {
                   <button
                     type="submit"
                     disabled={loading || !nama.trim() || !password.trim()}
-                    className={`w-full py-4 px-6 rounded-xl font-semibold text-white transition-all duration-300 flex items-center justify-center gap-3 shadow-lg ${
+                    className={`w-full py-4 px-6 rounded-xl font-semibold text-[#113e5b] transition-all duration-300 flex items-center justify-center gap-3 shadow-lg ${
                       loading || !nama.trim() || !password.trim()
                         ? "bg-gray-400 cursor-not-allowed shadow-none"
-                        : "bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 hover:shadow-xl hover:scale-[1.02] active:scale-[0.98]"
+                        : "bg-gradient-to-r from-teal-400 to-emerald-400 hover:from-teal-300 hover:to-emerald-300 hover:shadow-xl hover:scale-[1.02] active:scale-[0.98]"
                     }`}
                   >
                     {loading ? (
@@ -313,33 +334,13 @@ const LoginPage = () => {
                 {/* Footer */}
                 <div className="mt-6 text-center space-y-2">
                   <p className="text-xs text-gray-500">
-                    Ingin mendaftar?{" "}
-                    <button
-                      type="button"
-                      onClick={() => navigate("/pendaftaran")}
-                      className="text-indigo-600 hover:text-indigo-700 font-semibold hover:underline"
-                    >
-                      Klik di sini
-                    </button>
-                  </p>
-                  <p className="text-xs text-gray-500">
                     Sistem Monitoring?{" "}
                     <button
                       type="button"
                       onClick={() => navigate("/mentor-login")}
-                      className="text-indigo-600 hover:text-indigo-700 font-semibold hover:underline"
+                      className="text-teal-700 hover:text-teal-800 font-semibold hover:underline"
                     >
                       Login Monitoring di sini
-                    </button>
-                  </p>
-                  <p className="text-xs text-gray-500">
-                    Login Admin Pendaftaran?{" "}
-                    <button
-                      type="button"
-                      onClick={() => navigate("/admin_pendaftaran")}
-                      className="text-indigo-600 hover:text-indigo-700 font-semibold hover:underline"
-                    >
-                      Login di sini
                     </button>
                   </p>
                   <p className="text-xs text-gray-400">
@@ -350,7 +351,44 @@ const LoginPage = () => {
             </div>
           </div>
         </div>
+
+        <div className="mx-auto mt-6 w-full max-w-md rounded-2xl border border-white/15 bg-white/10 p-4 text-center text-white shadow-2xl backdrop-blur-xl lg:hidden">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-teal-100">Akses cepat</p>
+          <div className="mt-3 flex flex-col items-center gap-2">
+            <button
+              type="button"
+              onClick={() => navigate("/pendaftaran")}
+              className="inline-flex w-full items-center justify-center rounded-2xl border border-teal-300/40 bg-teal-400 px-6 py-3 text-sm font-bold text-[#113e5b] shadow-lg transition hover:bg-teal-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-200"
+            >
+              Daftar
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate("/admin_pendaftaran")}
+              className="inline-flex w-full items-center justify-center rounded-2xl border border-white/20 bg-white/5 px-6 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-200"
+            >
+              Admin Pendaftaran
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate("/")}
+              className="inline-flex w-full items-center justify-center rounded-2xl border border-white/20 bg-white/5 px-6 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-200"
+            >
+              ← Kembali
+            </button>
+          </div>
+        </div>
       </div>
+
+      <button
+        type="button"
+        onClick={() => navigate("/")}
+        aria-label="Kembali ke halaman utama"
+        className="fixed bottom-4 right-4 z-[60] hidden items-center gap-2 rounded-full border border-teal-300 bg-teal-400 px-4 py-2.5 text-[13px] font-bold text-[#113e5b] shadow-[0_8px_20px_rgba(2,20,31,0.28)] transition hover:-translate-y-px hover:bg-teal-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-200 sm:inline-flex"
+      >
+        <ArrowLeft className="h-[18px] w-[18px]" aria-hidden="true" />
+        Kembali
+      </button>
 
       {/* CSS for custom animations and styling */}
       <style jsx>{`

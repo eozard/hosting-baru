@@ -7,20 +7,19 @@ const iconMap = {
 };
 
 const colorMap = {
-  blue: { bg: "bg-blue-50", text: "text-blue-600", iconBg: "bg-blue-100" },
+  teal: { bg: "bg-teal-50", text: "text-teal-600", iconBg: "bg-teal-100" },
   emerald: { bg: "bg-emerald-50", text: "text-emerald-600", iconBg: "bg-emerald-100" },
-  amber: { bg: "bg-amber-50", text: "text-amber-600", iconBg: "bg-amber-100" },
 };
 
 const StatsCard = ({ 
   title, 
   value, 
   icon = "users", 
-  color = "blue",
+  color = "teal",
   className = ""
 }) => {
   const Icon = iconMap[icon] || Users;
-  const colors = colorMap[color] || colorMap.blue;
+  const colors = colorMap[color] || colorMap.teal;
 
   return (
     <div className={`bg-white rounded-lg p-3 shadow-sm border border-gray-200 flex items-center gap-3 ${className}`}>

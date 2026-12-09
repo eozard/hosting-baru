@@ -154,11 +154,11 @@ const PendaftaranPage = () => {
     return (
       <div className="min-h-screen flex items-center justify-center relative overflow-hidden">
         {/* Background with gradient and pattern */}
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-indigo-700 to-sky-800">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#113e5b] via-[#103a56] to-[#0c324a]">
           <div className="absolute inset-0 overflow-hidden">
             <div className="absolute -top-40 -right-40 w-96 h-96 bg-white/10 rounded-full blur-3xl animate-pulse" />
-            <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-sky-500/20 rounded-full blur-3xl animate-pulse delay-1000" />
-            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-500/10 rounded-full blur-3xl" />
+            <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-teal-400/15 rounded-full blur-3xl animate-pulse delay-1000" />
+            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-teal-500/5 rounded-full blur-3xl" />
           </div>
           <div
             className="absolute inset-0 opacity-20"
@@ -185,7 +185,7 @@ const PendaftaranPage = () => {
               <button
                 type="button"
                 onClick={() => navigate("/absen")}
-                className="inline-flex items-center justify-center w-full py-4 px-6 rounded-xl font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-[1.02]"
+                className="inline-flex items-center justify-center w-full py-4 px-6 rounded-xl font-semibold text-[#113e5b] bg-gradient-to-r from-teal-400 to-emerald-400 hover:from-teal-300 hover:to-emerald-300 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-[1.02]"
               >
                 Kembali ke Halaman Login
               </button>
@@ -216,11 +216,11 @@ const PendaftaranPage = () => {
   return (
     <div className="min-h-screen flex items-center justify-center relative overflow-hidden py-12">
       {/* Background with gradient and pattern */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-indigo-700 to-sky-800 fixed">
+      <div className="absolute inset-0 bg-gradient-to-br from-[#113e5b] via-[#103a56] to-[#0c324a] fixed">
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute -top-40 -right-40 w-96 h-96 bg-white/10 rounded-full blur-3xl animate-pulse" />
-          <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-sky-500/20 rounded-full blur-3xl animate-pulse delay-1000" />
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-500/10 rounded-full blur-3xl" />
+          <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-teal-400/15 rounded-full blur-3xl animate-pulse delay-1000" />
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-teal-500/5 rounded-full blur-3xl" />
         </div>
         <div
           className="absolute inset-0 opacity-20"
@@ -233,12 +233,12 @@ const PendaftaranPage = () => {
       <div className="relative z-10 max-w-2xl w-full px-4">
         <div className="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/50 overflow-hidden">
           {/* Header */}
-          <div className="bg-gradient-to-r from-blue-600 to-indigo-600 px-8 py-8 text-center">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-white/20 rounded-full mb-4 backdrop-blur-sm">
-              <UserPlus className="w-8 h-8 text-white" />
+          <div className="bg-gradient-to-r from-teal-400 to-emerald-400 px-8 py-8 text-center text-[#113e5b]">
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-white/30 rounded-full mb-4 backdrop-blur-sm">
+              <UserPlus className="w-8 h-8 text-[#113e5b]" />
             </div>
-            <h1 className="text-3xl font-bold text-white mb-2">Pendaftaran PKL</h1>
-            <p className="text-white/80">Lengkapi formulir di bawah ini dengan data yang benar</p>
+            <h1 className="text-3xl font-bold text-[#113e5b] mb-2">Pendaftaran PKL</h1>
+            <p className="text-[#113e5b]/80">Lengkapi formulir di bawah ini dengan data yang benar</p>
           </div>
 
           <div className="p-8">
@@ -257,7 +257,7 @@ const PendaftaranPage = () => {
                   </label>
                   <input
                     type="text"
-                    className="w-full px-4 py-3.5 bg-gray-50 border-2 border-gray-200 hover:border-gray-300 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10 rounded-xl text-gray-900 placeholder-gray-400 transition-all duration-200"
+                    className="w-full px-4 py-3.5 bg-gray-50 border-2 border-gray-200 hover:border-gray-300 focus:border-teal-500 focus:bg-white focus:ring-4 focus:ring-teal-500/10 rounded-xl text-gray-900 placeholder-gray-400 transition-all duration-200"
                     placeholder="Masukkan nama lengkap"
                     value={nama}
                     onChange={(e) => setNama(e.target.value)}
@@ -271,7 +271,7 @@ const PendaftaranPage = () => {
                   </label>
                   <input
                     type="text"
-                    className="w-full px-4 py-3.5 bg-gray-50 border-2 border-gray-200 hover:border-gray-300 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10 rounded-xl text-gray-900 placeholder-gray-400 transition-all duration-200"
+                    className="w-full px-4 py-3.5 bg-gray-50 border-2 border-gray-200 hover:border-gray-300 focus:border-teal-500 focus:bg-white focus:ring-4 focus:ring-teal-500/10 rounded-xl text-gray-900 placeholder-gray-400 transition-all duration-200"
                     placeholder="Masukkan NIM/NISN"
                     value={nim}
                     onChange={(e) => setNim(e.target.value)}
@@ -290,7 +290,7 @@ const PendaftaranPage = () => {
                   </div>
                   <input
                     type="email"
-                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50 border-2 border-gray-200 hover:border-gray-300 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10 rounded-xl text-gray-900 placeholder-gray-400 transition-all duration-200"
+                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50 border-2 border-gray-200 hover:border-gray-300 focus:border-teal-500 focus:bg-white focus:ring-4 focus:ring-teal-500/10 rounded-xl text-gray-900 placeholder-gray-400 transition-all duration-200"
                     placeholder="contoh@email.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -299,11 +299,11 @@ const PendaftaranPage = () => {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-blue-200 bg-blue-50/80 p-4">
-                  <p className="text-sm font-semibold text-blue-900">
+              <div className="rounded-xl border border-teal-200 bg-teal-50/80 p-4">
+                  <p className="text-sm font-semibold text-teal-900">
                     Verifikasi Email
                   </p>
-                  <p className="mt-1 text-xs text-blue-800">
+                  <p className="mt-1 text-xs text-teal-800">
                     Klik <strong>Kirim Code</strong> untuk mengirim kode 6 angka ke
                     email, lalu masukkan kodenya dan klik <strong>Verifikasi Email</strong>.
                   </p>
@@ -315,13 +315,13 @@ const PendaftaranPage = () => {
                       placeholder="000000"
                       value={kode}
                       onChange={(e) => setKode(e.target.value.replace(/\D/g, ""))}
-                      className="w-full rounded-xl border-2 border-blue-200 bg-white px-4 py-2.5 text-center text-xl font-bold tracking-[0.35em] text-gray-900 outline-none focus:border-blue-500 sm:w-48"
+                      className="w-full rounded-xl border-2 border-teal-200 bg-white px-4 py-2.5 text-center text-xl font-bold tracking-[0.35em] text-gray-900 outline-none focus:border-teal-500 sm:w-48"
                     />
                     <button
                       type="button"
                       onClick={handleVerifikasi}
                       disabled={verifikasiLoading}
-                      className="flex-1 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:opacity-50"
+                      className="flex-1 rounded-xl bg-teal-400 px-4 py-2.5 text-sm font-semibold text-[#113e5b] transition hover:bg-teal-300 disabled:opacity-50"
                     >
                       {verifikasiLoading ? "Memproses..." : "Verifikasi Email"}
                     </button>
@@ -329,13 +329,13 @@ const PendaftaranPage = () => {
                       type="button"
                       onClick={handleKirimCode}
                       disabled={verifikasiLoading}
-                      className="rounded-xl border border-blue-300 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-100 disabled:opacity-50"
+                      className="rounded-xl border border-teal-300 bg-white px-4 py-2.5 text-sm font-semibold text-teal-800 transition hover:bg-teal-50 disabled:opacity-50"
                     >
                       Kirim Code
                     </button>
                   </div>
                   {verifikasiPesan && (
-                    <p className="mt-2 text-xs font-medium text-blue-900">
+                    <p className="mt-2 text-xs font-medium text-teal-900">
                       {verifikasiPesan}
                     </p>
                   )}
@@ -355,7 +355,7 @@ const PendaftaranPage = () => {
                     type="password"
                     minLength={8}
                     autoComplete="new-password"
-                    className="w-full px-4 py-3.5 bg-gray-50 border-2 border-gray-200 hover:border-gray-300 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10 rounded-xl text-gray-900 transition-all duration-200"
+                    className="w-full px-4 py-3.5 bg-gray-50 border-2 border-gray-200 hover:border-gray-300 focus:border-teal-500 focus:bg-white focus:ring-4 focus:ring-teal-500/10 rounded-xl text-gray-900 transition-all duration-200"
                     placeholder="Minimal 8 karakter"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -371,7 +371,7 @@ const PendaftaranPage = () => {
                     type="password"
                     minLength={8}
                     autoComplete="new-password"
-                    className="w-full px-4 py-3.5 bg-gray-50 border-2 border-gray-200 hover:border-gray-300 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10 rounded-xl text-gray-900 transition-all duration-200"
+                    className="w-full px-4 py-3.5 bg-gray-50 border-2 border-gray-200 hover:border-gray-300 focus:border-teal-500 focus:bg-white focus:ring-4 focus:ring-teal-500/10 rounded-xl text-gray-900 transition-all duration-200"
                     placeholder="Masukkan lagi password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
@@ -391,8 +391,8 @@ const PendaftaranPage = () => {
                       key={option}
                       className={`flex items-center px-4 py-3 border-2 rounded-xl cursor-pointer transition-all duration-200 ${
                         divisi === option
-                          ? "border-blue-500 bg-blue-50/50 shadow-sm"
-                          : "border-gray-200 hover:border-blue-300 bg-gray-50 hover:bg-gray-50/80"
+                          ? "border-teal-500 bg-teal-50/50 shadow-sm"
+                          : "border-gray-200 hover:border-teal-300 bg-gray-50 hover:bg-gray-50/80"
                       }`}
                     >
                       <input
@@ -406,14 +406,14 @@ const PendaftaranPage = () => {
                       />
                       <div
                         className={`w-5 h-5 rounded-full border-2 mr-3 flex items-center justify-center transition-colors ${
-                          divisi === option ? "border-blue-500" : "border-gray-300"
+                          divisi === option ? "border-teal-500" : "border-gray-300"
                         }`}
                       >
                         {divisi === option && (
-                          <div className="w-2.5 h-2.5 rounded-full bg-blue-500" />
+                          <div className="w-2.5 h-2.5 rounded-full bg-teal-500" />
                         )}
                       </div>
-                      <span className={`text-sm font-medium ${divisi === option ? 'text-blue-700' : 'text-gray-700'}`}>{option}</span>
+                      <span className={`text-sm font-medium ${divisi === option ? 'text-teal-700' : 'text-gray-700'}`}>{option}</span>
                     </label>
                   ))}
                 </div>
@@ -423,7 +423,7 @@ const PendaftaranPage = () => {
                 <h3 className="text-sm font-semibold text-gray-900 border-b pb-2">Upload Berkas Pendukung (PDF)</h3>
                 
                 <div>
-                  <div className="flex items-center border-2 border-dashed border-gray-300 rounded-xl px-4 py-4 hover:border-blue-400 hover:bg-blue-50/30 transition-all group cursor-pointer relative overflow-hidden">
+                  <div className="flex items-center border-2 border-dashed border-gray-300 rounded-xl px-4 py-4 hover:border-teal-400 hover:bg-teal-50/30 transition-all group cursor-pointer relative overflow-hidden">
                     <input
                       type="file"
                       accept=".pdf"
@@ -431,11 +431,11 @@ const PendaftaranPage = () => {
                       disabled={loading}
                       className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
                     />
-                    <div className="w-10 h-10 bg-gray-100 group-hover:bg-blue-100 rounded-full flex items-center justify-center mr-4 transition-colors">
-                      <Upload className={`w-5 h-5 ${cv ? 'text-blue-600' : 'text-gray-500'}`} />
+                    <div className="w-10 h-10 bg-gray-100 group-hover:bg-teal-100 rounded-full flex items-center justify-center mr-4 transition-colors">
+                      <Upload className={`w-5 h-5 ${cv ? 'text-teal-600' : 'text-gray-500'}`} />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className={`text-sm font-medium truncate ${cv ? 'text-blue-700' : 'text-gray-700'}`}>
+                      <p className={`text-sm font-medium truncate ${cv ? 'text-teal-700' : 'text-gray-700'}`}>
                         {cv ? cv.name : "Upload Curriculum Vitae (CV)"}
                       </p>
                       <p className="text-xs text-gray-500 mt-0.5">Maks. 10MB (Format PDF)</p>
@@ -445,7 +445,7 @@ const PendaftaranPage = () => {
                 </div>
 
                 <div>
-                  <div className="flex items-center border-2 border-dashed border-gray-300 rounded-xl px-4 py-4 hover:border-blue-400 hover:bg-blue-50/30 transition-all group cursor-pointer relative overflow-hidden">
+                  <div className="flex items-center border-2 border-dashed border-gray-300 rounded-xl px-4 py-4 hover:border-teal-400 hover:bg-teal-50/30 transition-all group cursor-pointer relative overflow-hidden">
                     <input
                       type="file"
                       accept=".pdf"
@@ -453,11 +453,11 @@ const PendaftaranPage = () => {
                       disabled={loading}
                       className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
                     />
-                    <div className="w-10 h-10 bg-gray-100 group-hover:bg-blue-100 rounded-full flex items-center justify-center mr-4 transition-colors">
-                      <Upload className={`w-5 h-5 ${transkrip ? 'text-blue-600' : 'text-gray-500'}`} />
+                    <div className="w-10 h-10 bg-gray-100 group-hover:bg-teal-100 rounded-full flex items-center justify-center mr-4 transition-colors">
+                      <Upload className={`w-5 h-5 ${transkrip ? 'text-teal-600' : 'text-gray-500'}`} />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className={`text-sm font-medium truncate ${transkrip ? 'text-blue-700' : 'text-gray-700'}`}>
+                      <p className={`text-sm font-medium truncate ${transkrip ? 'text-teal-700' : 'text-gray-700'}`}>
                         {transkrip ? transkrip.name : "Upload Transkrip Nilai"}
                       </p>
                       <p className="text-xs text-gray-500 mt-0.5">Maks. 10MB (Format PDF)</p>
@@ -467,7 +467,7 @@ const PendaftaranPage = () => {
                 </div>
 
                 <div>
-                  <div className="flex items-center border-2 border-dashed border-gray-300 rounded-xl px-4 py-4 hover:border-blue-400 hover:bg-blue-50/30 transition-all group cursor-pointer relative overflow-hidden">
+                  <div className="flex items-center border-2 border-dashed border-gray-300 rounded-xl px-4 py-4 hover:border-teal-400 hover:bg-teal-50/30 transition-all group cursor-pointer relative overflow-hidden">
                     <input
                       type="file"
                       accept=".pdf"
@@ -475,11 +475,11 @@ const PendaftaranPage = () => {
                       disabled={loading}
                       className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
                     />
-                    <div className="w-10 h-10 bg-gray-100 group-hover:bg-blue-100 rounded-full flex items-center justify-center mr-4 transition-colors">
-                      <Upload className={`w-5 h-5 ${suratPersetujuan ? 'text-blue-600' : 'text-gray-500'}`} />
+                    <div className="w-10 h-10 bg-gray-100 group-hover:bg-teal-100 rounded-full flex items-center justify-center mr-4 transition-colors">
+                      <Upload className={`w-5 h-5 ${suratPersetujuan ? 'text-teal-600' : 'text-gray-500'}`} />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className={`text-sm font-medium truncate ${suratPersetujuan ? 'text-blue-700' : 'text-gray-700'}`}>
+                      <p className={`text-sm font-medium truncate ${suratPersetujuan ? 'text-teal-700' : 'text-gray-700'}`}>
                         {suratPersetujuan ? suratPersetujuan.name : "Upload Surat Persetujuan Sekolah/kampus"}
                       </p>
                       <p className="text-xs text-gray-500 mt-0.5">Maks. 10MB (Format PDF)</p>
@@ -492,10 +492,10 @@ const PendaftaranPage = () => {
               <div className="pt-4 mt-6 border-t border-gray-100">
                 <button
                   type="submit"
-                  className={`w-full py-4 px-6 rounded-xl font-semibold text-white transition-all duration-300 flex items-center justify-center gap-3 shadow-lg ${
+                  className={`w-full py-4 px-6 rounded-xl font-semibold text-[#113e5b] transition-all duration-300 flex items-center justify-center gap-3 shadow-lg ${
                     loading || pendaftaranTerkirim
                       ? "bg-gray-400 cursor-not-allowed shadow-none"
-                      : "bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 hover:shadow-xl hover:scale-[1.02] active:scale-[0.98]"
+                      : "bg-gradient-to-r from-teal-400 to-emerald-400 hover:from-teal-300 hover:to-emerald-300 hover:shadow-xl hover:scale-[1.02] active:scale-[0.98]"
                   }`}
                   disabled={loading || pendaftaranTerkirim}
                 >
@@ -514,7 +514,7 @@ const PendaftaranPage = () => {
                   <button
                     type="button"
                     onClick={() => navigate("/absen")}
-                    className="text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline"
+                    className="text-sm font-medium text-teal-600 hover:text-teal-700 hover:underline"
                   >
                     ← Sudah punya akun? Login di sini
                   </button>

@@ -140,11 +140,11 @@ const AdminPendaftaranPage = () => {
 
   return (
     <div className="min-h-screen">
-      <div className="fixed inset-0 bg-gradient-to-br from-blue-600 via-indigo-700 to-sky-800" />
+      <div className="fixed inset-0 bg-gradient-to-br from-[#113e5b] via-[#103a56] to-[#0c324a]" />
       <div className="fixed inset-0 overflow-hidden">
         <div className="absolute -top-40 -right-40 h-96 w-96 rounded-full bg-white/10 blur-3xl" />
-        <div className="absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-sky-500/20 blur-3xl" />
-        <div className="absolute left-1/2 top-1/2 h-[800px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-500/10 blur-3xl" />
+        <div className="absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-teal-400/15 blur-3xl" />
+        <div className="absolute left-1/2 top-1/2 h-[800px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal-500/5 blur-3xl" />
       </div>
       <div
         className="fixed inset-0 opacity-20"
@@ -168,6 +168,7 @@ const AdminPendaftaranPage = () => {
             onToggle={() => setSidebarCollapsed((prev) => !prev)}
             mobileOpen={mobileSidebarOpen}
             onCloseMobile={() => setMobileSidebarOpen(false)}
+            theme="teal"
           />
 
           <main className="min-w-0 flex-1 space-y-4">
@@ -202,7 +203,7 @@ const AdminPendaftaranPage = () => {
                   onClick={handleLogout}
                   aria-label="Logout"
                   title="Logout"
-                  className="flex h-10 w-10 items-center justify-center rounded-2xl border border-red-400/50 bg-red-600 text-white shadow-lg shadow-red-950/30 transition hover:bg-red-500 xl:hidden"
+                  className="flex h-10 w-10 items-center justify-center rounded-2xl border border-red-400/50 bg-red-500/15 text-red-100 transition hover:bg-red-500/25 xl:hidden"
                 >
                   <LogOut className="h-5 w-5" />
                 </button>
