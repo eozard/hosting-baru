@@ -299,7 +299,10 @@ const AdminDashboard = () => {
       return;
     }
     const teksAman = /^[\p{L}\p{N}\s.'\-]+$/u;
-    if (!teksAman.test(newUser.nama) || !teksAman.test(newUser.kelompok || "")) {
+    if (
+      !teksAman.test(newUser.nama) ||
+      (newUser.role !== "admin" && !teksAman.test(newUser.kelompok || ""))
+    ) {
       pushToast({
         type: "warning",
         title: "Simbol tidak diperbolehkan",
@@ -314,7 +317,7 @@ const AdminDashboard = () => {
         nama: newUser.nama,
         password: newUser.password,
         role: newUser.role,
-        kelompok: newUser.kelompok,
+        kelompok: newUser.role === "admin" ? "" : newUser.kelompok,
       });
 
       if (response.data.success) {
@@ -327,7 +330,7 @@ const AdminDashboard = () => {
           nama: "",
           password: "",
           role: "mahasiswa",
-          kelompok: "kelompok_1",
+          kelompok: "machine learning",
         });
         fetchAllData();
       } else {
@@ -1332,6 +1335,7 @@ const AdminDashboard = () => {
                     <option value="mahasiswa">Mahasiswa</option>
                     <option value="anak_smk">Anak SMK</option>
                     <option value="mentor">Mentor</option>
+                    <option value="admin">Admin</option>
                   </select>
                 </div>
 
@@ -1340,8 +1344,10 @@ const AdminDashboard = () => {
                     Kelompok
                   </label>
                   <select
-                    className="input-field bg-white/10 border-white/20 text-white placeholder-white/50 [&>option]:text-gray-900"
+                    className="input-field bg-white/10 border-white/20 text-white placeholder-white/50 [&>option]:text-gray-900 disabled:opacity-50"
                     value={newUser.kelompok}
+                    disabled={newUser.role === "admin"}
+                    title={newUser.role === "admin" ? "Tidak diperlukan untuk admin" : undefined}
                     onChange={(e) =>
                       setNewUser({ ...newUser, kelompok: e.target.value })
                     }

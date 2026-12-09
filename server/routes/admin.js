@@ -356,15 +356,31 @@ export const createUser = async (req, res) => {
   const conn = await pool.getConnection();
   try {
     const { nama, password, role, kelompok } = req.body;
-    if (!nama || !password || !role || !kelompok) {
+    if (!nama || !password || !role) {
       return res.status(400).json({
         success: false,
-        message: "Nama, password, role, dan kelompok diperlukan",
+        message: "Nama, password, dan role diperlukan",
+      });
+    }
+    const roleDiizinkan = ["mahasiswa", "anak_smk", "mentor", "admin"];
+    if (!roleDiizinkan.includes(role)) {
+      return res.status(400).json({
+        success: false,
+        message: "Role tidak valid",
+      });
+    }
+    if (role !== "admin" && !kelompok) {
+      return res.status(400).json({
+        success: false,
+        message: "Kelompok diperlukan untuk mahasiswa, anak SMK, dan mentor",
       });
     }
     // Nama/kelompok hanya huruf, angka, spasi, dan tanda baca tertentu
     const teksAman = /^[\p{L}\p{N}\s.'\-]+$/u;
-    if (!teksAman.test(nama) || !teksAman.test(kelompok)) {
+    if (
+      !teksAman.test(nama) ||
+      (role !== "admin" && !teksAman.test(kelompok))
+    ) {
       return res.status(400).json({
         success: false,
         message: "Nama dan kelompok hanya boleh huruf, angka, spasi, titik, koma, dan tanda hubung",
@@ -387,7 +403,7 @@ export const createUser = async (req, res) => {
     const [insertRes] = await conn.query(
       `INSERT INTO users (nama, password, role, kelompok, devices, max_devices)
        VALUES (?, ?, ?, ?, ? , ?)`,
-      [nama, hashed, role, kelompok, JSON.stringify([]), maxDevices],
+      [nama, hashed, role, role === "admin" ? null : kelompok, JSON.stringify([]), maxDevices],
     );
     const [rows] = await conn.query(
       "SELECT id, nama, role, kelompok, max_devices FROM users WHERE id = ?",
